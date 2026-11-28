@@ -34,6 +34,6 @@ jobs:
           permission-contents: write
           permission-pull-requests: read
           owner: ${{ github.repository_owner }}
-      - uses: int128/trigger-actions-bot@9f20469fa9e61c72d6810cb4faf4ae78a5f2ea6c # v2.20.0
+      - uses: int128/trigger-actions-bot@65252d1ebe0f57ee4cfa6c0eb91fae42192a4fc0 # v2.21.0
         with:
           token: ${{ steps.app-token.outputs.token || github.token }}
