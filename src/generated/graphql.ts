@@ -10,10 +10,7 @@ export type ListPullRequestQueryVariables = Exact<{
 }>;
 
 
-export type ListPullRequestQuery = { repository: { name: string, owner:
-      | { login: string }
-      | { login: string }
-    , pullRequests: { nodes: Array<{ id: string, number: number, headRef: { name: string, target:
+export type ListPullRequestQuery = { repository: { name: string, owner: { login: string }, pullRequests: { nodes: Array<{ id: string, number: number, headRef: { name: string, target:
             | { __typename: 'Blob' }
             | { __typename: 'Commit', oid: string, tree: { oid: string }, author: { name: string | null } | null }
             | { __typename: 'Tag' }
