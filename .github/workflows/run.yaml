@@ -25,7 +25,7 @@ jobs:
       id-token: write
     steps:
       - if: github.ref == 'refs/heads/main'
-        uses: int128/aws-kms-github-app-token-action@68a6d366c5595c214391beaf526035ef8607f9c1 # v0.8.0
+        uses: int128/aws-kms-github-app-token-action@47a2614a37d7c1542be801f0536e36e9884028d5 # v0.9.0
         id: app-token
         with:
           role-to-assume: ${{ secrets.APP_AWS_IAM_ROLE_ARN }}
