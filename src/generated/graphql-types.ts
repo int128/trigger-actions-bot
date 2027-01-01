@@ -142,7 +142,7 @@ export type Actor = {
 };
 
 
-/** Represents an object which can take actions on GitHub. Typically a User or Bot. */
+/** A URL pointing to the actor's public avatar. */
 export type ActorAvatarUrlArgs = {
   size?: InputMaybe<Scalars['Int']['input']>;
 };
@@ -719,7 +719,7 @@ export type App = Node & {
 };
 
 
-/** A GitHub App. */
+/** The IP addresses of the app. */
 export type AppIpAllowListEntriesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -729,7 +729,7 @@ export type AppIpAllowListEntriesArgs = {
 };
 
 
-/** A GitHub App. */
+/** A URL pointing to the app's logo. */
 export type AppLogoUrlArgs = {
   size?: InputMaybe<Scalars['Int']['input']>;
 };
@@ -815,7 +815,7 @@ export type Assignable = {
 };
 
 
-/** An object that can have users assigned to it. */
+/** A list of Users assigned to this object. */
 export type AssignableAssigneesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -1130,7 +1130,7 @@ export type Bot = Actor & Node & UniformResourceLocatable & {
 };
 
 
-/** A special type of user which takes actions on behalf of GitHub Apps. */
+/** A URL pointing to the GitHub App's public avatar. */
 export type BotAvatarUrlArgs = {
   size?: InputMaybe<Scalars['Int']['input']>;
 };
@@ -1235,7 +1235,7 @@ export type BranchProtectionRule = Node & {
 };
 
 
-/** A branch protection rule. */
+/** A list of conflicts matching branches protection rule and other branch protection rules */
 export type BranchProtectionRuleBranchProtectionRuleConflictsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -1244,7 +1244,7 @@ export type BranchProtectionRuleBranchProtectionRuleConflictsArgs = {
 };
 
 
-/** A branch protection rule. */
+/** A list of actors able to force push for this branch protection rule. */
 export type BranchProtectionRuleBypassForcePushAllowancesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -1253,7 +1253,7 @@ export type BranchProtectionRuleBypassForcePushAllowancesArgs = {
 };
 
 
-/** A branch protection rule. */
+/** A list of actors able to bypass PRs for this branch protection rule. */
 export type BranchProtectionRuleBypassPullRequestAllowancesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -1262,7 +1262,7 @@ export type BranchProtectionRuleBypassPullRequestAllowancesArgs = {
 };
 
 
-/** A branch protection rule. */
+/** Repository refs that are protected by this rule */
 export type BranchProtectionRuleMatchingRefsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -1272,7 +1272,7 @@ export type BranchProtectionRuleMatchingRefsArgs = {
 };
 
 
-/** A branch protection rule. */
+/** A list push allowances for this branch protection rule. */
 export type BranchProtectionRulePushAllowancesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -1281,7 +1281,7 @@ export type BranchProtectionRulePushAllowancesArgs = {
 };
 
 
-/** A branch protection rule. */
+/** A list review dismissal allowances for this branch protection rule. */
 export type BranchProtectionRuleReviewDismissalAllowancesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -1724,7 +1724,7 @@ export type CheckRun = Node & RequirableByPullRequest & UniformResourceLocatable
 };
 
 
-/** A check run. */
+/** The check run's annotations */
 export type CheckRunAnnotationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -1733,14 +1733,14 @@ export type CheckRunAnnotationsArgs = {
 };
 
 
-/** A check run. */
+/** Whether this is required to pass before merging for a specific pull request. */
 export type CheckRunIsRequiredArgs = {
   pullRequestId?: InputMaybe<Scalars['ID']['input']>;
   pullRequestNumber?: InputMaybe<Scalars['Int']['input']>;
 };
 
 
-/** A check run. */
+/** The check run's steps */
 export type CheckRunStepsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -1969,7 +1969,7 @@ export type CheckSuite = Node & {
 };
 
 
-/** A check suite. */
+/** The check runs associated with a check suite. */
 export type CheckSuiteCheckRunsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -1979,7 +1979,7 @@ export type CheckSuiteCheckRunsArgs = {
 };
 
 
-/** A check suite. */
+/** A list of open pull requests matching the check suite. */
 export type CheckSuiteMatchingPullRequestsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   baseRefName?: InputMaybe<Scalars['String']['input']>;
@@ -2314,7 +2314,7 @@ export type Comment = {
 };
 
 
-/** Represents a comment. */
+/** A list of edits to this content. */
 export type CommentUserContentEditsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -2487,7 +2487,7 @@ export type Commit = GitObject & Node & Subscribable & UniformResourceLocatable 
 };
 
 
-/** Represents a Git commit. */
+/** The merged Pull Request that introduced the commit to the repository. If the commit is not present in the default branch, additionally returns open Pull Requests associated with the commit */
 export type CommitAssociatedPullRequestsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -2497,7 +2497,11 @@ export type CommitAssociatedPullRequestsArgs = {
 };
 
 
-/** Represents a Git commit. */
+/**
+ * The list of authors for this commit based on the git author and the Co-authored-by
+ * message trailer. The git author will always be first.
+ *
+ */
 export type CommitAuthorsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -2506,13 +2510,13 @@ export type CommitAuthorsArgs = {
 };
 
 
-/** Represents a Git commit. */
+/** Fetches `git blame` information. */
 export type CommitBlameArgs = {
   path: Scalars['String']['input'];
 };
 
 
-/** Represents a Git commit. */
+/** The check suites associated with a commit. */
 export type CommitCheckSuitesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -2522,7 +2526,7 @@ export type CommitCheckSuitesArgs = {
 };
 
 
-/** Represents a Git commit. */
+/** Comments made on the commit. */
 export type CommitCommentsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -2531,7 +2535,7 @@ export type CommitCommentsArgs = {
 };
 
 
-/** Represents a Git commit. */
+/** The deployments associated with a commit. */
 export type CommitDeploymentsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -2542,13 +2546,13 @@ export type CommitDeploymentsArgs = {
 };
 
 
-/** Represents a Git commit. */
+/** The tree entry representing the file located at the given path. */
 export type CommitFileArgs = {
   path: Scalars['String']['input'];
 };
 
 
-/** Represents a Git commit. */
+/** The linear commit history starting from (and including) this commit, in the same order as `git log`. */
 export type CommitHistoryArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   author?: InputMaybe<CommitAuthor>;
@@ -2561,7 +2565,7 @@ export type CommitHistoryArgs = {
 };
 
 
-/** Represents a Git commit. */
+/** The parents of a commit. */
 export type CommitParentsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -2570,7 +2574,7 @@ export type CommitParentsArgs = {
 };
 
 
-/** Represents a Git commit. */
+/** Returns a list of all submodules in this repository as of this Commit parsed from the .gitmodules file. */
 export type CommitSubmodulesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -2679,7 +2683,7 @@ export type CommitComment = Comment & Deletable & Minimizable & Node & Reactable
 };
 
 
-/** Represents a comment on a given Commit. */
+/** A list of Reactions left on the Issue. */
 export type CommitCommentReactionsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -2690,7 +2694,7 @@ export type CommitCommentReactionsArgs = {
 };
 
 
-/** Represents a comment on a given Commit. */
+/** A list of edits to this content. */
 export type CommitCommentUserContentEditsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -2738,7 +2742,7 @@ export type CommitCommentThread = Node & RepositoryNode & {
 };
 
 
-/** A thread of comments on a commit. */
+/** The comments that exist in this thread. */
 export type CommitCommentThreadCommentsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -2789,7 +2793,7 @@ export type CommitContributionsByRepository = {
 };
 
 
-/** This aggregates commits made by a user within one repository. */
+/** The commit contributions, each representing a day. */
 export type CommitContributionsByRepositoryContributionsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -2932,7 +2936,7 @@ export type Comparison = Node & {
 };
 
 
-/** Represents a comparison between two commit revisions. */
+/** The commits which compose this comparison. */
 export type ComparisonCommitsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -3194,13 +3198,13 @@ export type ContributionsCollection = {
 };
 
 
-/** A contributions collection aggregates contributions such as opened issues and commits created by a user. */
+/** Commit contributions made by the user, grouped by repository. */
 export type ContributionsCollectionCommitContributionsByRepositoryArgs = {
   maxRepositories?: InputMaybe<Scalars['Int']['input']>;
 };
 
 
-/** A contributions collection aggregates contributions such as opened issues and commits created by a user. */
+/** A list of issues the user opened. */
 export type ContributionsCollectionIssueContributionsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -3212,7 +3216,7 @@ export type ContributionsCollectionIssueContributionsArgs = {
 };
 
 
-/** A contributions collection aggregates contributions such as opened issues and commits created by a user. */
+/** Issue contributions made by the user, grouped by repository. */
 export type ContributionsCollectionIssueContributionsByRepositoryArgs = {
   excludeFirst?: InputMaybe<Scalars['Boolean']['input']>;
   excludePopular?: InputMaybe<Scalars['Boolean']['input']>;
@@ -3220,7 +3224,7 @@ export type ContributionsCollectionIssueContributionsByRepositoryArgs = {
 };
 
 
-/** A contributions collection aggregates contributions such as opened issues and commits created by a user. */
+/** Pull request contributions made by the user. */
 export type ContributionsCollectionPullRequestContributionsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -3232,7 +3236,7 @@ export type ContributionsCollectionPullRequestContributionsArgs = {
 };
 
 
-/** A contributions collection aggregates contributions such as opened issues and commits created by a user. */
+/** Pull request contributions made by the user, grouped by repository. */
 export type ContributionsCollectionPullRequestContributionsByRepositoryArgs = {
   excludeFirst?: InputMaybe<Scalars['Boolean']['input']>;
   excludePopular?: InputMaybe<Scalars['Boolean']['input']>;
@@ -3240,7 +3244,11 @@ export type ContributionsCollectionPullRequestContributionsByRepositoryArgs = {
 };
 
 
-/** A contributions collection aggregates contributions such as opened issues and commits created by a user. */
+/**
+ * Pull request review contributions made by the user. Returns the most recently
+ * submitted review for each PR reviewed by the user.
+ *
+ */
 export type ContributionsCollectionPullRequestReviewContributionsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -3250,13 +3258,13 @@ export type ContributionsCollectionPullRequestReviewContributionsArgs = {
 };
 
 
-/** A contributions collection aggregates contributions such as opened issues and commits created by a user. */
+/** Pull request review contributions made by the user, grouped by repository. */
 export type ContributionsCollectionPullRequestReviewContributionsByRepositoryArgs = {
   maxRepositories?: InputMaybe<Scalars['Int']['input']>;
 };
 
 
-/** A contributions collection aggregates contributions such as opened issues and commits created by a user. */
+/** A list of repositories owned by the user that the user created in this time range. */
 export type ContributionsCollectionRepositoryContributionsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -3267,35 +3275,35 @@ export type ContributionsCollectionRepositoryContributionsArgs = {
 };
 
 
-/** A contributions collection aggregates contributions such as opened issues and commits created by a user. */
+/** How many issues the user opened. */
 export type ContributionsCollectionTotalIssueContributionsArgs = {
   excludeFirst?: InputMaybe<Scalars['Boolean']['input']>;
   excludePopular?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
-/** A contributions collection aggregates contributions such as opened issues and commits created by a user. */
+/** How many pull requests the user opened. */
 export type ContributionsCollectionTotalPullRequestContributionsArgs = {
   excludeFirst?: InputMaybe<Scalars['Boolean']['input']>;
   excludePopular?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
-/** A contributions collection aggregates contributions such as opened issues and commits created by a user. */
+/** How many different repositories the user opened issues in. */
 export type ContributionsCollectionTotalRepositoriesWithContributedIssuesArgs = {
   excludeFirst?: InputMaybe<Scalars['Boolean']['input']>;
   excludePopular?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
-/** A contributions collection aggregates contributions such as opened issues and commits created by a user. */
+/** How many different repositories the user opened pull requests in. */
 export type ContributionsCollectionTotalRepositoriesWithContributedPullRequestsArgs = {
   excludeFirst?: InputMaybe<Scalars['Boolean']['input']>;
   excludePopular?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
-/** A contributions collection aggregates contributions such as opened issues and commits created by a user. */
+/** How many repositories the user created. */
 export type ContributionsCollectionTotalRepositoryContributionsArgs = {
   excludeFirst?: InputMaybe<Scalars['Boolean']['input']>;
 };
@@ -5256,7 +5264,7 @@ export type DependencyGraphManifest = Node & {
 };
 
 
-/** Dependency manifest for a repository */
+/** A list of manifest dependencies */
 export type DependencyGraphManifestDependenciesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -5386,7 +5394,7 @@ export type Deployment = Node & {
 };
 
 
-/** Represents triggered deployment instance. */
+/** A list of statuses associated with the deployment. */
 export type DeploymentStatusesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -5461,7 +5469,7 @@ export type DeploymentProtectionRule = {
 };
 
 
-/** A protection rule. */
+/** The teams or users that can review the deployment */
 export type DeploymentProtectionRuleReviewersArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -5517,7 +5525,7 @@ export type DeploymentRequest = {
 };
 
 
-/** A request to deploy a workflow run to an environment. */
+/** The teams or users that can review the deployment */
 export type DeploymentRequestReviewersArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -5565,7 +5573,7 @@ export type DeploymentReview = Node & {
 };
 
 
-/** A deployment review. */
+/** The environments approved or rejected */
 export type DeploymentReviewEnvironmentsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -5880,7 +5888,7 @@ export type Discussion = Closable & Comment & Deletable & Labelable & Lockable &
 };
 
 
-/** A discussion in a repository. */
+/** The replies to the discussion. */
 export type DiscussionCommentsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -5889,7 +5897,7 @@ export type DiscussionCommentsArgs = {
 };
 
 
-/** A discussion in a repository. */
+/** A list of labels associated with the object. */
 export type DiscussionLabelsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -5899,7 +5907,7 @@ export type DiscussionLabelsArgs = {
 };
 
 
-/** A discussion in a repository. */
+/** A list of Reactions left on the Issue. */
 export type DiscussionReactionsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -5910,7 +5918,7 @@ export type DiscussionReactionsArgs = {
 };
 
 
-/** A discussion in a repository. */
+/** A list of edits to this content. */
 export type DiscussionUserContentEditsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -6055,7 +6063,7 @@ export type DiscussionComment = Comment & Deletable & Minimizable & Node & React
 };
 
 
-/** A comment on a discussion. */
+/** A list of Reactions left on the Issue. */
 export type DiscussionCommentReactionsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -6066,7 +6074,7 @@ export type DiscussionCommentReactionsArgs = {
 };
 
 
-/** A comment on a discussion. */
+/** The threaded replies to this comment. */
 export type DiscussionCommentRepliesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -6075,7 +6083,7 @@ export type DiscussionCommentRepliesArgs = {
 };
 
 
-/** A comment on a discussion. */
+/** A list of edits to this content. */
 export type DiscussionCommentUserContentEditsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -6163,7 +6171,7 @@ export type DiscussionPoll = Node & {
 };
 
 
-/** A poll for a discussion. */
+/** The options for this poll. */
 export type DiscussionPollOptionsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -6325,7 +6333,7 @@ export type DraftIssue = Node & {
 };
 
 
-/** A draft issue within a project. */
+/** A list of users to assigned to this draft issue. */
 export type DraftIssueAssigneesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -6334,7 +6342,7 @@ export type DraftIssueAssigneesArgs = {
 };
 
 
-/** A draft issue within a project. */
+/** List of items linked with the draft issue (currently draft issue can be linked to only one item). */
 export type DraftIssueProjectV2ItemsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -6343,7 +6351,7 @@ export type DraftIssueProjectV2ItemsArgs = {
 };
 
 
-/** A draft issue within a project. */
+/** Projects that link to this draft issue (currently draft issue can be linked to only one project). */
 export type DraftIssueProjectsV2Args = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -6481,13 +6489,13 @@ export type Enterprise = AnnouncementBanner & Node & {
 };
 
 
-/** An account to manage multiple organizations with consolidated policy and billing. */
+/** A URL pointing to the enterprise's public avatar. */
 export type EnterpriseAvatarUrlArgs = {
   size?: InputMaybe<Scalars['Int']['input']>;
 };
 
 
-/** An account to manage multiple organizations with consolidated policy and billing. */
+/** A list of users who are members of this enterprise. */
 export type EnterpriseMembersArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -6502,7 +6510,7 @@ export type EnterpriseMembersArgs = {
 };
 
 
-/** An account to manage multiple organizations with consolidated policy and billing. */
+/** A list of organizations that belong to this enterprise. */
 export type EnterpriseOrganizationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -6753,7 +6761,7 @@ export type EnterpriseIdentityProvider = Node & {
 };
 
 
-/** An identity provider configured to provision identities for an enterprise. Visible to enterprise owners or enterprise owners' personal access tokens (classic) with read:enterprise or admin:enterprise scope. */
+/** ExternalIdentities provisioned by this identity provider. */
 export type EnterpriseIdentityProviderExternalIdentitiesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -6955,7 +6963,7 @@ export type EnterpriseOutsideCollaboratorEdge = {
 };
 
 
-/** A User who is an outside collaborator of an enterprise through one or more organizations. */
+/** The enterprise organization repositories this user is a member of. */
 export type EnterpriseOutsideCollaboratorEdgeRepositoriesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7074,7 +7082,7 @@ export type EnterpriseOwnerInfo = {
 };
 
 
-/** Enterprise information visible to enterprise owners or enterprise owners' personal access tokens (classic) with read:enterprise or admin:enterprise scope. */
+/** A list of all of the administrators for this enterprise. */
 export type EnterpriseOwnerInfoAdminsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7088,7 +7096,7 @@ export type EnterpriseOwnerInfoAdminsArgs = {
 };
 
 
-/** Enterprise information visible to enterprise owners or enterprise owners' personal access tokens (classic) with read:enterprise or admin:enterprise scope. */
+/** A list of users in the enterprise who currently have two-factor authentication disabled. */
 export type EnterpriseOwnerInfoAffiliatedUsersWithTwoFactorDisabledArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7097,7 +7105,7 @@ export type EnterpriseOwnerInfoAffiliatedUsersWithTwoFactorDisabledArgs = {
 };
 
 
-/** Enterprise information visible to enterprise owners or enterprise owners' personal access tokens (classic) with read:enterprise or admin:enterprise scope. */
+/** A list of enterprise organizations configured with the provided private repository forking setting value. */
 export type EnterpriseOwnerInfoAllowPrivateRepositoryForkingSettingOrganizationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7108,7 +7116,7 @@ export type EnterpriseOwnerInfoAllowPrivateRepositoryForkingSettingOrganizations
 };
 
 
-/** Enterprise information visible to enterprise owners or enterprise owners' personal access tokens (classic) with read:enterprise or admin:enterprise scope. */
+/** A list of enterprise organizations configured with the provided base repository permission. */
 export type EnterpriseOwnerInfoDefaultRepositoryPermissionSettingOrganizationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7119,7 +7127,7 @@ export type EnterpriseOwnerInfoDefaultRepositoryPermissionSettingOrganizationsAr
 };
 
 
-/** Enterprise information visible to enterprise owners or enterprise owners' personal access tokens (classic) with read:enterprise or admin:enterprise scope. */
+/** A list of domains owned by the enterprise. Visible to enterprise owners or enterprise owners' personal access tokens (classic) with admin:enterprise scope. */
 export type EnterpriseOwnerInfoDomainsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7131,7 +7139,7 @@ export type EnterpriseOwnerInfoDomainsArgs = {
 };
 
 
-/** Enterprise information visible to enterprise owners or enterprise owners' personal access tokens (classic) with read:enterprise or admin:enterprise scope. */
+/** Enterprise Server installations owned by the enterprise. */
 export type EnterpriseOwnerInfoEnterpriseServerInstallationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7142,7 +7150,7 @@ export type EnterpriseOwnerInfoEnterpriseServerInstallationsArgs = {
 };
 
 
-/** Enterprise information visible to enterprise owners or enterprise owners' personal access tokens (classic) with read:enterprise or admin:enterprise scope. */
+/** A list of failed invitations in the enterprise. */
 export type EnterpriseOwnerInfoFailedInvitationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7152,7 +7160,7 @@ export type EnterpriseOwnerInfoFailedInvitationsArgs = {
 };
 
 
-/** Enterprise information visible to enterprise owners or enterprise owners' personal access tokens (classic) with read:enterprise or admin:enterprise scope. */
+/** The IP addresses that are allowed to access resources owned by the enterprise. Visible to enterprise owners or enterprise owners' personal access tokens (classic) with admin:enterprise scope. */
 export type EnterpriseOwnerInfoIpAllowListEntriesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7162,7 +7170,7 @@ export type EnterpriseOwnerInfoIpAllowListEntriesArgs = {
 };
 
 
-/** Enterprise information visible to enterprise owners or enterprise owners' personal access tokens (classic) with read:enterprise or admin:enterprise scope. */
+/** A list of enterprise organizations configured with the provided can change repository visibility setting value. */
 export type EnterpriseOwnerInfoMembersCanChangeRepositoryVisibilitySettingOrganizationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7173,7 +7181,7 @@ export type EnterpriseOwnerInfoMembersCanChangeRepositoryVisibilitySettingOrgani
 };
 
 
-/** Enterprise information visible to enterprise owners or enterprise owners' personal access tokens (classic) with read:enterprise or admin:enterprise scope. */
+/** A list of enterprise organizations configured with the provided repository creation setting value. */
 export type EnterpriseOwnerInfoMembersCanCreateRepositoriesSettingOrganizationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7184,7 +7192,7 @@ export type EnterpriseOwnerInfoMembersCanCreateRepositoriesSettingOrganizationsA
 };
 
 
-/** Enterprise information visible to enterprise owners or enterprise owners' personal access tokens (classic) with read:enterprise or admin:enterprise scope. */
+/** A list of enterprise organizations configured with the provided members can delete issues setting value. */
 export type EnterpriseOwnerInfoMembersCanDeleteIssuesSettingOrganizationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7195,7 +7203,7 @@ export type EnterpriseOwnerInfoMembersCanDeleteIssuesSettingOrganizationsArgs = 
 };
 
 
-/** Enterprise information visible to enterprise owners or enterprise owners' personal access tokens (classic) with read:enterprise or admin:enterprise scope. */
+/** A list of enterprise organizations configured with the provided members can delete repositories setting value. */
 export type EnterpriseOwnerInfoMembersCanDeleteRepositoriesSettingOrganizationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7206,7 +7214,7 @@ export type EnterpriseOwnerInfoMembersCanDeleteRepositoriesSettingOrganizationsA
 };
 
 
-/** Enterprise information visible to enterprise owners or enterprise owners' personal access tokens (classic) with read:enterprise or admin:enterprise scope. */
+/** A list of enterprise organizations configured with the provided members can invite collaborators setting value. */
 export type EnterpriseOwnerInfoMembersCanInviteCollaboratorsSettingOrganizationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7217,7 +7225,7 @@ export type EnterpriseOwnerInfoMembersCanInviteCollaboratorsSettingOrganizations
 };
 
 
-/** Enterprise information visible to enterprise owners or enterprise owners' personal access tokens (classic) with read:enterprise or admin:enterprise scope. */
+/** A list of enterprise organizations configured with the provided members can update protected branches setting value. */
 export type EnterpriseOwnerInfoMembersCanUpdateProtectedBranchesSettingOrganizationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7228,7 +7236,7 @@ export type EnterpriseOwnerInfoMembersCanUpdateProtectedBranchesSettingOrganizat
 };
 
 
-/** Enterprise information visible to enterprise owners or enterprise owners' personal access tokens (classic) with read:enterprise or admin:enterprise scope. */
+/** A list of enterprise organizations configured with the provided members can view dependency insights setting value. */
 export type EnterpriseOwnerInfoMembersCanViewDependencyInsightsSettingOrganizationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7239,7 +7247,7 @@ export type EnterpriseOwnerInfoMembersCanViewDependencyInsightsSettingOrganizati
 };
 
 
-/** Enterprise information visible to enterprise owners or enterprise owners' personal access tokens (classic) with read:enterprise or admin:enterprise scope. */
+/** A list of enterprise organizations configured with the provided organization projects setting value. */
 export type EnterpriseOwnerInfoOrganizationProjectsSettingOrganizationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7250,7 +7258,7 @@ export type EnterpriseOwnerInfoOrganizationProjectsSettingOrganizationsArgs = {
 };
 
 
-/** Enterprise information visible to enterprise owners or enterprise owners' personal access tokens (classic) with read:enterprise or admin:enterprise scope. */
+/** A list of outside collaborators across the repositories in the enterprise. */
 export type EnterpriseOwnerInfoOutsideCollaboratorsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7265,7 +7273,7 @@ export type EnterpriseOwnerInfoOutsideCollaboratorsArgs = {
 };
 
 
-/** Enterprise information visible to enterprise owners or enterprise owners' personal access tokens (classic) with read:enterprise or admin:enterprise scope. */
+/** A list of pending administrator invitations for the enterprise. */
 export type EnterpriseOwnerInfoPendingAdminInvitationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7277,7 +7285,7 @@ export type EnterpriseOwnerInfoPendingAdminInvitationsArgs = {
 };
 
 
-/** Enterprise information visible to enterprise owners or enterprise owners' personal access tokens (classic) with read:enterprise or admin:enterprise scope. */
+/** A list of pending collaborator invitations across the repositories in the enterprise. */
 export type EnterpriseOwnerInfoPendingCollaboratorInvitationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7288,7 +7296,7 @@ export type EnterpriseOwnerInfoPendingCollaboratorInvitationsArgs = {
 };
 
 
-/** Enterprise information visible to enterprise owners or enterprise owners' personal access tokens (classic) with read:enterprise or admin:enterprise scope. */
+/** A list of pending member invitations for organizations in the enterprise. */
 export type EnterpriseOwnerInfoPendingMemberInvitationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7300,7 +7308,7 @@ export type EnterpriseOwnerInfoPendingMemberInvitationsArgs = {
 };
 
 
-/** Enterprise information visible to enterprise owners or enterprise owners' personal access tokens (classic) with read:enterprise or admin:enterprise scope. */
+/** A list of pending unaffiliated member invitations for the enterprise. */
 export type EnterpriseOwnerInfoPendingUnaffiliatedMemberInvitationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7311,7 +7319,7 @@ export type EnterpriseOwnerInfoPendingUnaffiliatedMemberInvitationsArgs = {
 };
 
 
-/** Enterprise information visible to enterprise owners or enterprise owners' personal access tokens (classic) with read:enterprise or admin:enterprise scope. */
+/** A list of enterprise organizations configured with the provided repository projects setting value. */
 export type EnterpriseOwnerInfoRepositoryProjectsSettingOrganizationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7322,7 +7330,7 @@ export type EnterpriseOwnerInfoRepositoryProjectsSettingOrganizationsArgs = {
 };
 
 
-/** Enterprise information visible to enterprise owners or enterprise owners' personal access tokens (classic) with read:enterprise or admin:enterprise scope. */
+/** A list of enterprise organizations configured with the SAML single sign-on setting value. */
 export type EnterpriseOwnerInfoSamlIdentityProviderSettingOrganizationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7333,7 +7341,7 @@ export type EnterpriseOwnerInfoSamlIdentityProviderSettingOrganizationsArgs = {
 };
 
 
-/** Enterprise information visible to enterprise owners or enterprise owners' personal access tokens (classic) with read:enterprise or admin:enterprise scope. */
+/** A list of members with a support entitlement. */
 export type EnterpriseOwnerInfoSupportEntitlementsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7343,7 +7351,7 @@ export type EnterpriseOwnerInfoSupportEntitlementsArgs = {
 };
 
 
-/** Enterprise information visible to enterprise owners or enterprise owners' personal access tokens (classic) with read:enterprise or admin:enterprise scope. */
+/** A list of enterprise organizations configured with the provided team discussions setting value. */
 export type EnterpriseOwnerInfoTeamDiscussionsSettingOrganizationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7354,7 +7362,7 @@ export type EnterpriseOwnerInfoTeamDiscussionsSettingOrganizationsArgs = {
 };
 
 
-/** Enterprise information visible to enterprise owners or enterprise owners' personal access tokens (classic) with read:enterprise or admin:enterprise scope. */
+/** A list of enterprise organizations configured with the two-factor authentication setting value. */
 export type EnterpriseOwnerInfoTwoFactorRequiredSettingOrganizationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7445,7 +7453,7 @@ export type EnterpriseServerInstallation = Node & {
 };
 
 
-/** An Enterprise Server installation. */
+/** User accounts on this Enterprise Server installation. */
 export type EnterpriseServerInstallationUserAccountsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7455,7 +7463,7 @@ export type EnterpriseServerInstallationUserAccountsArgs = {
 };
 
 
-/** An Enterprise Server installation. */
+/** User accounts uploads for the Enterprise Server installation. */
 export type EnterpriseServerInstallationUserAccountsUploadsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7554,7 +7562,7 @@ export type EnterpriseServerUserAccount = Node & {
 };
 
 
-/** A user account on an Enterprise Server installation. */
+/** User emails belonging to this user account. */
 export type EnterpriseServerUserAccountEmailsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7749,13 +7757,13 @@ export type EnterpriseUserAccount = Actor & Node & {
 };
 
 
-/** An account for a user who is an admin of an enterprise or a member of an enterprise through one or more organizations. */
+/** A URL pointing to the enterprise user account's public avatar. */
 export type EnterpriseUserAccountAvatarUrlArgs = {
   size?: InputMaybe<Scalars['Int']['input']>;
 };
 
 
-/** An account for a user who is an admin of an enterprise or a member of an enterprise through one or more organizations. */
+/** A list of Enterprise Server installations this user is a member of. */
 export type EnterpriseUserAccountEnterpriseInstallationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7767,7 +7775,7 @@ export type EnterpriseUserAccountEnterpriseInstallationsArgs = {
 };
 
 
-/** An account for a user who is an admin of an enterprise or a member of an enterprise through one or more organizations. */
+/** A list of enterprise organizations this user is a member of. */
 export type EnterpriseUserAccountOrganizationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -7816,7 +7824,7 @@ export type Environment = Node & {
 };
 
 
-/** An environment. */
+/** The protection rules defined for this environment */
 export type EnvironmentProtectionRulesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -8276,7 +8284,7 @@ export type Gist = Node & Starrable & UniformResourceLocatable & {
 };
 
 
-/** A Gist. */
+/** A list of comments associated with the gist */
 export type GistCommentsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -8285,14 +8293,14 @@ export type GistCommentsArgs = {
 };
 
 
-/** A Gist. */
+/** The files in this gist. */
 export type GistFilesArgs = {
   limit?: InputMaybe<Scalars['Int']['input']>;
   oid?: InputMaybe<Scalars['GitObjectID']['input']>;
 };
 
 
-/** A Gist. */
+/** A list of forks associated with the gist */
 export type GistForksArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -8302,7 +8310,7 @@ export type GistForksArgs = {
 };
 
 
-/** A Gist. */
+/** A list of users who have starred this starrable. */
 export type GistStargazersArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -8363,7 +8371,7 @@ export type GistComment = Comment & Deletable & Minimizable & Node & Updatable &
 };
 
 
-/** Represents a comment on an Gist. */
+/** A list of edits to this content. */
 export type GistCommentUserContentEditsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -8439,7 +8447,7 @@ export type GistFile = {
 };
 
 
-/** A file in a gist. */
+/** UTF8 text data or null if the file is binary */
 export type GistFileTextArgs = {
   truncate?: InputMaybe<Scalars['Int']['input']>;
 };
@@ -8488,7 +8496,7 @@ export type GitActor = {
 };
 
 
-/** Represents an actor in a Git commit (ie. an author or committer). */
+/** A URL pointing to the author's public avatar. */
 export type GitActorAvatarUrlArgs = {
   size?: InputMaybe<Scalars['Int']['input']>;
 };
@@ -8647,7 +8655,7 @@ export type GrantEnterpriseOrganizationsMigratorRolePayload = {
 };
 
 
-/** Autogenerated return type of GrantEnterpriseOrganizationsMigratorRole. */
+/** The organizations that had the migrator role applied to for the given user. */
 export type GrantEnterpriseOrganizationsMigratorRolePayloadOrganizationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -9028,7 +9036,7 @@ export type Issue = Assignable & Closable & Comment & Deletable & Labelable & Lo
 };
 
 
-/** An Issue is a place to discuss ideas, enhancements, tasks, and bugs for a project. */
+/** A list of Users assigned to this object. */
 export type IssueAssigneesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -9037,7 +9045,7 @@ export type IssueAssigneesArgs = {
 };
 
 
-/** An Issue is a place to discuss ideas, enhancements, tasks, and bugs for a project. */
+/** List of open pull requests referenced from this issue */
 export type IssueClosedByPullRequestsReferencesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -9049,7 +9057,7 @@ export type IssueClosedByPullRequestsReferencesArgs = {
 };
 
 
-/** An Issue is a place to discuss ideas, enhancements, tasks, and bugs for a project. */
+/** A list of comments associated with the Issue. */
 export type IssueCommentsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -9059,13 +9067,13 @@ export type IssueCommentsArgs = {
 };
 
 
-/** An Issue is a place to discuss ideas, enhancements, tasks, and bugs for a project. */
+/** The hovercard information for this issue */
 export type IssueHovercardArgs = {
   includeNotificationContexts?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
-/** An Issue is a place to discuss ideas, enhancements, tasks, and bugs for a project. */
+/** A list of labels associated with the object. */
 export type IssueLabelsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -9075,7 +9083,7 @@ export type IssueLabelsArgs = {
 };
 
 
-/** An Issue is a place to discuss ideas, enhancements, tasks, and bugs for a project. */
+/** Branches linked to this issue. */
 export type IssueLinkedBranchesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -9084,7 +9092,7 @@ export type IssueLinkedBranchesArgs = {
 };
 
 
-/** An Issue is a place to discuss ideas, enhancements, tasks, and bugs for a project. */
+/** A list of Users that are participating in the Issue conversation. */
 export type IssueParticipantsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -9093,7 +9101,7 @@ export type IssueParticipantsArgs = {
 };
 
 
-/** An Issue is a place to discuss ideas, enhancements, tasks, and bugs for a project. */
+/** List of project cards associated with this issue. */
 export type IssueProjectCardsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   archivedStates?: InputMaybe<Array<InputMaybe<ProjectCardArchivedState>>>;
@@ -9103,7 +9111,7 @@ export type IssueProjectCardsArgs = {
 };
 
 
-/** An Issue is a place to discuss ideas, enhancements, tasks, and bugs for a project. */
+/** List of project items associated with this issue. */
 export type IssueProjectItemsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -9113,13 +9121,13 @@ export type IssueProjectItemsArgs = {
 };
 
 
-/** An Issue is a place to discuss ideas, enhancements, tasks, and bugs for a project. */
+/** Find a project by number. */
 export type IssueProjectV2Args = {
   number: Scalars['Int']['input'];
 };
 
 
-/** An Issue is a place to discuss ideas, enhancements, tasks, and bugs for a project. */
+/** A list of projects under the owner. */
 export type IssueProjectsV2Args = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -9131,7 +9139,7 @@ export type IssueProjectsV2Args = {
 };
 
 
-/** An Issue is a place to discuss ideas, enhancements, tasks, and bugs for a project. */
+/** A list of Reactions left on the Issue. */
 export type IssueReactionsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -9142,7 +9150,7 @@ export type IssueReactionsArgs = {
 };
 
 
-/** An Issue is a place to discuss ideas, enhancements, tasks, and bugs for a project. */
+/** A list of events, comments, commits, etc. associated with the issue. */
 export type IssueTimelineArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -9152,7 +9160,7 @@ export type IssueTimelineArgs = {
 };
 
 
-/** An Issue is a place to discuss ideas, enhancements, tasks, and bugs for a project. */
+/** A list of events, comments, commits, etc. associated with the issue. */
 export type IssueTimelineItemsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -9164,7 +9172,7 @@ export type IssueTimelineItemsArgs = {
 };
 
 
-/** An Issue is a place to discuss ideas, enhancements, tasks, and bugs for a project. */
+/** A list of issues that track this issue */
 export type IssueTrackedInIssuesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -9173,7 +9181,7 @@ export type IssueTrackedInIssuesArgs = {
 };
 
 
-/** An Issue is a place to discuss ideas, enhancements, tasks, and bugs for a project. */
+/** A list of issues tracked inside the current issue */
 export type IssueTrackedIssuesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -9182,13 +9190,13 @@ export type IssueTrackedIssuesArgs = {
 };
 
 
-/** An Issue is a place to discuss ideas, enhancements, tasks, and bugs for a project. */
+/** The number of tracked issues for this issue */
 export type IssueTrackedIssuesCountArgs = {
   states?: InputMaybe<Array<InputMaybe<TrackedIssueStates>>>;
 };
 
 
-/** An Issue is a place to discuss ideas, enhancements, tasks, and bugs for a project. */
+/** A list of edits to this content. */
 export type IssueUserContentEditsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -9276,7 +9284,7 @@ export type IssueComment = Comment & Deletable & Minimizable & Node & Reactable 
 };
 
 
-/** Represents a comment on an Issue. */
+/** A list of Reactions left on the Issue. */
 export type IssueCommentReactionsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -9287,7 +9295,7 @@ export type IssueCommentReactionsArgs = {
 };
 
 
-/** Represents a comment on an Issue. */
+/** A list of edits to this content. */
 export type IssueCommentUserContentEditsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -9354,7 +9362,7 @@ export type IssueContributionsByRepository = {
 };
 
 
-/** This aggregates issues opened by a user within one repository. */
+/** The issue contributions. */
 export type IssueContributionsByRepositoryContributionsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -9453,7 +9461,7 @@ export type IssueTemplate = {
 };
 
 
-/** A repository issue template. */
+/** The suggested assignees. */
 export type IssueTemplateAssigneesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -9462,7 +9470,7 @@ export type IssueTemplateAssigneesArgs = {
 };
 
 
-/** A repository issue template. */
+/** The suggested issue labels */
 export type IssueTemplateLabelsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -9646,7 +9654,7 @@ export type Label = Node & {
 };
 
 
-/** A label for categorizing Issues, Pull Requests, Milestones, or Discussions with a given Repository. */
+/** A list of issues associated with this label. */
 export type LabelIssuesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -9659,7 +9667,7 @@ export type LabelIssuesArgs = {
 };
 
 
-/** A label for categorizing Issues, Pull Requests, Milestones, or Discussions with a given Repository. */
+/** A list of pull requests associated with this label. */
 export type LabelPullRequestsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   baseRefName?: InputMaybe<Scalars['String']['input']>;
@@ -9717,7 +9725,7 @@ export type Labelable = {
 };
 
 
-/** An object that can have labels assigned to it. */
+/** A list of labels associated with the object. */
 export type LabelableLabelsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -10008,7 +10016,7 @@ export type Mannequin = Actor & Node & UniformResourceLocatable & {
 };
 
 
-/** A placeholder user for attribution of imported data on GitHub. */
+/** A URL pointing to the GitHub App's public avatar. */
 export type MannequinAvatarUrlArgs = {
   size?: InputMaybe<Scalars['Int']['input']>;
 };
@@ -10324,7 +10332,7 @@ export type MarketplaceListing = Node & {
 };
 
 
-/** A listing in the GitHub integration marketplace. */
+/** URL for the listing's logo image. */
 export type MarketplaceListingLogoUrlArgs = {
   size?: InputMaybe<Scalars['Int']['input']>;
 };
@@ -10397,7 +10405,7 @@ export type MemberStatusable = {
 };
 
 
-/** Entities that have members who can set status messages. */
+/** Get the status messages members of this entity have set that are either public or visible only to the organization. */
 export type MemberStatusableMemberStatusesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -10652,7 +10660,7 @@ export type MergeQueue = Node & {
 };
 
 
-/** The queue of pull request entries to be merged into a protected branch in a repository. */
+/** The entries in the queue */
 export type MergeQueueEntriesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -10919,7 +10927,7 @@ export type Milestone = Closable & Node & UniformResourceLocatable & {
 };
 
 
-/** Represents a Milestone object on a given repository. */
+/** A list of issues associated with the milestone. */
 export type MilestoneIssuesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -10932,7 +10940,7 @@ export type MilestoneIssuesArgs = {
 };
 
 
-/** Represents a Milestone object on a given repository. */
+/** A list of pull requests associated with the milestone. */
 export type MilestonePullRequestsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   baseRefName?: InputMaybe<Scalars['String']['input']>;
@@ -11657,1453 +11665,1517 @@ export type Mutation = {
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Clear all of a customer's queued migrations */
 export type MutationAbortQueuedMigrationsArgs = {
   input: AbortQueuedMigrationsInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Abort a repository migration queued or in progress. */
 export type MutationAbortRepositoryMigrationArgs = {
   input: AbortRepositoryMigrationInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Accepts a pending invitation for a user to become an administrator of an enterprise. */
 export type MutationAcceptEnterpriseAdministratorInvitationArgs = {
   input: AcceptEnterpriseAdministratorInvitationInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Accepts a pending invitation for a user to become an unaffiliated member of an enterprise. */
 export type MutationAcceptEnterpriseMemberInvitationArgs = {
   input: AcceptEnterpriseMemberInvitationInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Applies a suggested topic to the repository. */
 export type MutationAcceptTopicSuggestionArgs = {
   input: AcceptTopicSuggestionInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Adds assignees to an assignable object. */
 export type MutationAddAssigneesToAssignableArgs = {
   input: AddAssigneesToAssignableInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Adds a comment to an Issue or Pull Request. */
 export type MutationAddCommentArgs = {
   input: AddCommentInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Adds a comment to a Discussion, possibly as a reply to another comment. */
 export type MutationAddDiscussionCommentArgs = {
   input: AddDiscussionCommentInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Vote for an option in a discussion poll. */
 export type MutationAddDiscussionPollVoteArgs = {
   input: AddDiscussionPollVoteInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Adds enterprise members to an organization within the enterprise. */
 export type MutationAddEnterpriseOrganizationMemberArgs = {
   input: AddEnterpriseOrganizationMemberInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Adds a support entitlement to an enterprise member. */
 export type MutationAddEnterpriseSupportEntitlementArgs = {
   input: AddEnterpriseSupportEntitlementInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Adds labels to a labelable object. */
 export type MutationAddLabelsToLabelableArgs = {
   input: AddLabelsToLabelableInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Adds a card to a ProjectColumn. Either `contentId` or `note` must be provided but **not** both. */
 export type MutationAddProjectCardArgs = {
   input: AddProjectCardInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Adds a column to a Project. */
 export type MutationAddProjectColumnArgs = {
   input: AddProjectColumnInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Creates a new draft issue and add it to a Project. */
 export type MutationAddProjectV2DraftIssueArgs = {
   input: AddProjectV2DraftIssueInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Links an existing content instance to a Project. */
 export type MutationAddProjectV2ItemByIdArgs = {
   input: AddProjectV2ItemByIdInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Adds a review to a Pull Request. */
 export type MutationAddPullRequestReviewArgs = {
   input: AddPullRequestReviewInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Adds a comment to a review. */
 export type MutationAddPullRequestReviewCommentArgs = {
   input: AddPullRequestReviewCommentInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Adds a new thread to a pending Pull Request Review. */
 export type MutationAddPullRequestReviewThreadArgs = {
   input: AddPullRequestReviewThreadInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Adds a reply to an existing Pull Request Review Thread. */
 export type MutationAddPullRequestReviewThreadReplyArgs = {
   input: AddPullRequestReviewThreadReplyInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Adds a reaction to a subject. */
 export type MutationAddReactionArgs = {
   input: AddReactionInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Adds a star to a Starrable. */
 export type MutationAddStarArgs = {
   input: AddStarInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Add an upvote to a discussion or discussion comment. */
 export type MutationAddUpvoteArgs = {
   input: AddUpvoteInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Adds a verifiable domain to an owning account. */
 export type MutationAddVerifiableDomainArgs = {
   input: AddVerifiableDomainInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Approve all pending deployments under one or more environments */
 export type MutationApproveDeploymentsArgs = {
   input: ApproveDeploymentsInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Approve a verifiable domain for notification delivery. */
 export type MutationApproveVerifiableDomainArgs = {
   input: ApproveVerifiableDomainInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Archives a ProjectV2Item */
 export type MutationArchiveProjectV2ItemArgs = {
   input: ArchiveProjectV2ItemInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Marks a repository as archived. */
 export type MutationArchiveRepositoryArgs = {
   input: ArchiveRepositoryInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Cancels a pending invitation for an administrator to join an enterprise. */
 export type MutationCancelEnterpriseAdminInvitationArgs = {
   input: CancelEnterpriseAdminInvitationInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Cancels a pending invitation for an unaffiliated member to join an enterprise. */
 export type MutationCancelEnterpriseMemberInvitationArgs = {
   input: CancelEnterpriseMemberInvitationInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Cancel an active sponsorship. */
 export type MutationCancelSponsorshipArgs = {
   input: CancelSponsorshipInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Update your status on GitHub. */
 export type MutationChangeUserStatusArgs = {
   input: ChangeUserStatusInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Clears all labels from a labelable object. */
 export type MutationClearLabelsFromLabelableArgs = {
   input: ClearLabelsFromLabelableInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** This mutation clears the value of a field for an item in a Project. Currently only text, number, date, assignees, labels, single-select, iteration and milestone fields are supported. */
 export type MutationClearProjectV2ItemFieldValueArgs = {
   input: ClearProjectV2ItemFieldValueInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Creates a new project by cloning configuration from an existing project. */
 export type MutationCloneProjectArgs = {
   input: CloneProjectInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Create a new repository with the same files and directory structure as a template repository. */
 export type MutationCloneTemplateRepositoryArgs = {
   input: CloneTemplateRepositoryInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Close a discussion. */
 export type MutationCloseDiscussionArgs = {
   input: CloseDiscussionInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Close an issue. */
 export type MutationCloseIssueArgs = {
   input: CloseIssueInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Close a pull request. */
 export type MutationClosePullRequestArgs = {
   input: ClosePullRequestInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Convert a project note card to one associated with a newly created issue. */
 export type MutationConvertProjectCardNoteToIssueArgs = {
   input: ConvertProjectCardNoteToIssueInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Converts a projectV2 draft issue item to an issue. */
 export type MutationConvertProjectV2DraftIssueItemToIssueArgs = {
   input: ConvertProjectV2DraftIssueItemToIssueInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Converts a pull request to draft */
 export type MutationConvertPullRequestToDraftArgs = {
   input: ConvertPullRequestToDraftInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Copy a project. */
 export type MutationCopyProjectV2Args = {
   input: CopyProjectV2Input;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Invites a user to claim reattributable data */
 export type MutationCreateAttributionInvitationArgs = {
   input: CreateAttributionInvitationInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Create a new branch protection rule */
 export type MutationCreateBranchProtectionRuleArgs = {
   input: CreateBranchProtectionRuleInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Create a check run. */
 export type MutationCreateCheckRunArgs = {
   input: CreateCheckRunInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Create a check suite */
 export type MutationCreateCheckSuiteArgs = {
   input: CreateCheckSuiteInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/**
+ * Appends a commit to the given branch as the authenticated user.
+ *
+ * This mutation creates a commit whose parent is the HEAD of the provided
+ * branch and also updates that branch to point to the new commit.
+ * It can be thought of as similar to `git commit`.
+ *
+ * ### Locating a Branch
+ *
+ * Commits are appended to a `branch` of type `Ref`.
+ * This must refer to a git branch (i.e.  the fully qualified path must
+ * begin with `refs/heads/`, although including this prefix is optional.
+ *
+ * Callers may specify the `branch` to commit to either by its global node
+ * ID or by passing both of `repositoryNameWithOwner` and `refName`.  For
+ * more details see the documentation for `CommittableBranch`.
+ *
+ * ### Describing Changes
+ *
+ * `fileChanges` are specified as a `FilesChanges` object describing
+ * `FileAdditions` and `FileDeletions`.
+ *
+ * Please see the documentation for `FileChanges` for more information on
+ * how to use this argument to describe any set of file changes.
+ *
+ * ### Authorship
+ *
+ * Similar to the web commit interface, this mutation does not support
+ * specifying the author or committer of the commit and will not add
+ * support for this in the future.
+ *
+ * A commit created by a successful execution of this mutation will be
+ * authored by the owner of the credential which authenticates the API
+ * request.  The committer will be identical to that of commits authored
+ * using the web interface.
+ *
+ * If you need full control over author and committer information, please
+ * use the Git Database REST API instead.
+ *
+ * ### Commit Signing
+ *
+ * Commits made using this mutation are automatically signed by GitHub if
+ * supported and will be marked as verified in the user interface.
+ *
+ */
 export type MutationCreateCommitOnBranchArgs = {
   input: CreateCommitOnBranchInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Creates a new deployment event. */
 export type MutationCreateDeploymentArgs = {
   input: CreateDeploymentInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Create a deployment status. */
 export type MutationCreateDeploymentStatusArgs = {
   input: CreateDeploymentStatusInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Create a discussion. */
 export type MutationCreateDiscussionArgs = {
   input: CreateDiscussionInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Creates an organization as part of an enterprise account. A personal access token used to create an organization is implicitly permitted to update the organization it created, if the organization is part of an enterprise that has SAML enabled or uses Enterprise Managed Users. If the organization is not part of such an enterprise, and instead has SAML enabled for it individually, the token will then require SAML authorization to continue working against that organization. */
 export type MutationCreateEnterpriseOrganizationArgs = {
   input: CreateEnterpriseOrganizationInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Creates an environment or simply returns it if already exists. */
 export type MutationCreateEnvironmentArgs = {
   input: CreateEnvironmentInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Creates a new IP allow list entry. */
 export type MutationCreateIpAllowListEntryArgs = {
   input: CreateIpAllowListEntryInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Creates a new issue. */
 export type MutationCreateIssueArgs = {
   input: CreateIssueInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Creates a new label. */
 export type MutationCreateLabelArgs = {
   input: CreateLabelInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Create a branch linked to an issue. */
 export type MutationCreateLinkedBranchArgs = {
   input: CreateLinkedBranchInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Creates a GitHub Enterprise Importer (GEI) migration source. */
 export type MutationCreateMigrationSourceArgs = {
   input: CreateMigrationSourceInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Creates a new project. */
 export type MutationCreateProjectArgs = {
   input: CreateProjectInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Creates a new project. */
 export type MutationCreateProjectV2Args = {
   input: CreateProjectV2Input;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Create a new project field. */
 export type MutationCreateProjectV2FieldArgs = {
   input: CreateProjectV2FieldInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Creates a status update within a Project. */
 export type MutationCreateProjectV2StatusUpdateArgs = {
   input: CreateProjectV2StatusUpdateInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Create a new pull request */
 export type MutationCreatePullRequestArgs = {
   input: CreatePullRequestInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Create a new Git Ref. */
 export type MutationCreateRefArgs = {
   input: CreateRefInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Create a new repository. */
 export type MutationCreateRepositoryArgs = {
   input: CreateRepositoryInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Create a repository ruleset */
 export type MutationCreateRepositoryRulesetArgs = {
   input: CreateRepositoryRulesetInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Create a GitHub Sponsors profile to allow others to sponsor you or your organization. */
 export type MutationCreateSponsorsListingArgs = {
   input: CreateSponsorsListingInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Create a new payment tier for your GitHub Sponsors profile. */
 export type MutationCreateSponsorsTierArgs = {
   input: CreateSponsorsTierInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Start a new sponsorship of a maintainer in GitHub Sponsors, or reactivate a past sponsorship. */
 export type MutationCreateSponsorshipArgs = {
   input: CreateSponsorshipInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Make many sponsorships for different sponsorable users or organizations at once. Can only sponsor those who have a public GitHub Sponsors profile. */
 export type MutationCreateSponsorshipsArgs = {
   input: CreateSponsorshipsInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Creates a new team discussion. */
 export type MutationCreateTeamDiscussionArgs = {
   input: CreateTeamDiscussionInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Creates a new team discussion comment. */
 export type MutationCreateTeamDiscussionCommentArgs = {
   input: CreateTeamDiscussionCommentInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Creates a new user list. */
 export type MutationCreateUserListArgs = {
   input: CreateUserListInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Rejects a suggested topic for the repository. */
 export type MutationDeclineTopicSuggestionArgs = {
   input: DeclineTopicSuggestionInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Delete a branch protection rule */
 export type MutationDeleteBranchProtectionRuleArgs = {
   input: DeleteBranchProtectionRuleInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Deletes a deployment. */
 export type MutationDeleteDeploymentArgs = {
   input: DeleteDeploymentInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Delete a discussion and all of its replies. */
 export type MutationDeleteDiscussionArgs = {
   input: DeleteDiscussionInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Delete a discussion comment. If it has replies, wipe it instead. */
 export type MutationDeleteDiscussionCommentArgs = {
   input: DeleteDiscussionCommentInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Deletes an environment */
 export type MutationDeleteEnvironmentArgs = {
   input: DeleteEnvironmentInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Deletes an IP allow list entry. */
 export type MutationDeleteIpAllowListEntryArgs = {
   input: DeleteIpAllowListEntryInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Deletes an Issue object. */
 export type MutationDeleteIssueArgs = {
   input: DeleteIssueInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Deletes an IssueComment object. */
 export type MutationDeleteIssueCommentArgs = {
   input: DeleteIssueCommentInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Deletes a label. */
 export type MutationDeleteLabelArgs = {
   input: DeleteLabelInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Unlink a branch from an issue. */
 export type MutationDeleteLinkedBranchArgs = {
   input: DeleteLinkedBranchInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Delete a package version. */
 export type MutationDeletePackageVersionArgs = {
   input: DeletePackageVersionInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Deletes a project. */
 export type MutationDeleteProjectArgs = {
   input: DeleteProjectInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Deletes a project card. */
 export type MutationDeleteProjectCardArgs = {
   input: DeleteProjectCardInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Deletes a project column. */
 export type MutationDeleteProjectColumnArgs = {
   input: DeleteProjectColumnInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Delete a project. */
 export type MutationDeleteProjectV2Args = {
   input: DeleteProjectV2Input;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Delete a project field. */
 export type MutationDeleteProjectV2FieldArgs = {
   input: DeleteProjectV2FieldInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Deletes an item from a Project. */
 export type MutationDeleteProjectV2ItemArgs = {
   input: DeleteProjectV2ItemInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Deletes a project status update. */
 export type MutationDeleteProjectV2StatusUpdateArgs = {
   input: DeleteProjectV2StatusUpdateInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Deletes a project workflow. */
 export type MutationDeleteProjectV2WorkflowArgs = {
   input: DeleteProjectV2WorkflowInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Deletes a pull request review. */
 export type MutationDeletePullRequestReviewArgs = {
   input: DeletePullRequestReviewInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Deletes a pull request review comment. */
 export type MutationDeletePullRequestReviewCommentArgs = {
   input: DeletePullRequestReviewCommentInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Delete a Git Ref. */
 export type MutationDeleteRefArgs = {
   input: DeleteRefInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Delete a repository ruleset */
 export type MutationDeleteRepositoryRulesetArgs = {
   input: DeleteRepositoryRulesetInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Deletes a team discussion. */
 export type MutationDeleteTeamDiscussionArgs = {
   input: DeleteTeamDiscussionInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Deletes a team discussion comment. */
 export type MutationDeleteTeamDiscussionCommentArgs = {
   input: DeleteTeamDiscussionCommentInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Deletes a user list. */
 export type MutationDeleteUserListArgs = {
   input: DeleteUserListInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Deletes a verifiable domain. */
 export type MutationDeleteVerifiableDomainArgs = {
   input: DeleteVerifiableDomainInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Remove a pull request from the merge queue. */
 export type MutationDequeuePullRequestArgs = {
   input: DequeuePullRequestInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Disable auto merge on the given pull request */
 export type MutationDisablePullRequestAutoMergeArgs = {
   input: DisablePullRequestAutoMergeInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Dismisses an approved or rejected pull request review. */
 export type MutationDismissPullRequestReviewArgs = {
   input: DismissPullRequestReviewInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Dismisses the Dependabot alert. */
 export type MutationDismissRepositoryVulnerabilityAlertArgs = {
   input: DismissRepositoryVulnerabilityAlertInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Enable the default auto-merge on a pull request. */
 export type MutationEnablePullRequestAutoMergeArgs = {
   input: EnablePullRequestAutoMergeInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Add a pull request to the merge queue. */
 export type MutationEnqueuePullRequestArgs = {
   input: EnqueuePullRequestInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Follow an organization. */
 export type MutationFollowOrganizationArgs = {
   input: FollowOrganizationInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Follow a user. */
 export type MutationFollowUserArgs = {
   input: FollowUserInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Grant the migrator role to a user for all organizations under an enterprise account. */
 export type MutationGrantEnterpriseOrganizationsMigratorRoleArgs = {
   input: GrantEnterpriseOrganizationsMigratorRoleInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Grant the migrator role to a user or a team. */
 export type MutationGrantMigratorRoleArgs = {
   input: GrantMigratorRoleInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Creates a new project by importing columns and a list of issues/PRs. */
 export type MutationImportProjectArgs = {
   input: ImportProjectInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Invite someone to become an administrator of the enterprise. */
 export type MutationInviteEnterpriseAdminArgs = {
   input: InviteEnterpriseAdminInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Invite someone to become an unaffiliated member of the enterprise. */
 export type MutationInviteEnterpriseMemberArgs = {
   input: InviteEnterpriseMemberInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Links a project to a repository. */
 export type MutationLinkProjectV2ToRepositoryArgs = {
   input: LinkProjectV2ToRepositoryInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Links a project to a team. */
 export type MutationLinkProjectV2ToTeamArgs = {
   input: LinkProjectV2ToTeamInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Creates a repository link for a project. */
 export type MutationLinkRepositoryToProjectArgs = {
   input: LinkRepositoryToProjectInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Lock a lockable object */
 export type MutationLockLockableArgs = {
   input: LockLockableInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Mark a discussion comment as the chosen answer for discussions in an answerable category. */
 export type MutationMarkDiscussionCommentAsAnswerArgs = {
   input: MarkDiscussionCommentAsAnswerInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Mark a pull request file as viewed */
 export type MutationMarkFileAsViewedArgs = {
   input: MarkFileAsViewedInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Marks a notification as done */
 export type MutationMarkNotificationAsDoneArgs = {
   input: MarkNotificationAsDoneInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Mark a project as a template. Note that only projects which are owned by an Organization can be marked as a template. */
 export type MutationMarkProjectV2AsTemplateArgs = {
   input: MarkProjectV2AsTemplateInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Marks a pull request ready for review. */
 export type MutationMarkPullRequestReadyForReviewArgs = {
   input: MarkPullRequestReadyForReviewInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Merge a head into a branch. */
 export type MutationMergeBranchArgs = {
   input: MergeBranchInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Merge a pull request. */
 export type MutationMergePullRequestArgs = {
   input: MergePullRequestInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Minimizes a comment on an Issue, Commit, Pull Request, or Gist */
 export type MutationMinimizeCommentArgs = {
   input: MinimizeCommentInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Moves a project card to another place. */
 export type MutationMoveProjectCardArgs = {
   input: MoveProjectCardInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Moves a project column to another place. */
 export type MutationMoveProjectColumnArgs = {
   input: MoveProjectColumnInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Pin an environment to a repository */
 export type MutationPinEnvironmentArgs = {
   input: PinEnvironmentInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Pin an issue to a repository */
 export type MutationPinIssueArgs = {
   input: PinIssueInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Publish an existing sponsorship tier that is currently still a draft to a GitHub Sponsors profile. */
 export type MutationPublishSponsorsTierArgs = {
   input: PublishSponsorsTierInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Regenerates the identity provider recovery codes for an enterprise */
 export type MutationRegenerateEnterpriseIdentityProviderRecoveryCodesArgs = {
   input: RegenerateEnterpriseIdentityProviderRecoveryCodesInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Regenerates a verifiable domain's verification token. */
 export type MutationRegenerateVerifiableDomainTokenArgs = {
   input: RegenerateVerifiableDomainTokenInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Reject all pending deployments under one or more environments */
 export type MutationRejectDeploymentsArgs = {
   input: RejectDeploymentsInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Removes assignees from an assignable object. */
 export type MutationRemoveAssigneesFromAssignableArgs = {
   input: RemoveAssigneesFromAssignableInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Removes an administrator from the enterprise. */
 export type MutationRemoveEnterpriseAdminArgs = {
   input: RemoveEnterpriseAdminInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Removes the identity provider from an enterprise. Owners of enterprises both with and without Enterprise Managed Users may use this mutation. */
 export type MutationRemoveEnterpriseIdentityProviderArgs = {
   input: RemoveEnterpriseIdentityProviderInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Removes a user from all organizations within the enterprise */
 export type MutationRemoveEnterpriseMemberArgs = {
   input: RemoveEnterpriseMemberInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Removes an organization from the enterprise */
 export type MutationRemoveEnterpriseOrganizationArgs = {
   input: RemoveEnterpriseOrganizationInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Removes a support entitlement from an enterprise member. */
 export type MutationRemoveEnterpriseSupportEntitlementArgs = {
   input: RemoveEnterpriseSupportEntitlementInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Removes labels from a Labelable object. */
 export type MutationRemoveLabelsFromLabelableArgs = {
   input: RemoveLabelsFromLabelableInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Removes outside collaborator from all repositories in an organization. */
 export type MutationRemoveOutsideCollaboratorArgs = {
   input: RemoveOutsideCollaboratorInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Removes a reaction from a subject. */
 export type MutationRemoveReactionArgs = {
   input: RemoveReactionInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Removes a star from a Starrable. */
 export type MutationRemoveStarArgs = {
   input: RemoveStarInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Remove an upvote to a discussion or discussion comment. */
 export type MutationRemoveUpvoteArgs = {
   input: RemoveUpvoteInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Reopen a discussion. */
 export type MutationReopenDiscussionArgs = {
   input: ReopenDiscussionInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Reopen a issue. */
 export type MutationReopenIssueArgs = {
   input: ReopenIssueInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Reopen a pull request. */
 export type MutationReopenPullRequestArgs = {
   input: ReopenPullRequestInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Reorder a pinned repository environment */
 export type MutationReorderEnvironmentArgs = {
   input: ReorderEnvironmentInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Set review requests on a pull request. */
 export type MutationRequestReviewsArgs = {
   input: RequestReviewsInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Rerequests an existing check suite. */
 export type MutationRerequestCheckSuiteArgs = {
   input: RerequestCheckSuiteInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Marks a review thread as resolved. */
 export type MutationResolveReviewThreadArgs = {
   input: ResolveReviewThreadInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Retire a published payment tier from your GitHub Sponsors profile so it cannot be used to start new sponsorships. */
 export type MutationRetireSponsorsTierArgs = {
   input: RetireSponsorsTierInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Create a pull request that reverts the changes from a merged pull request. */
 export type MutationRevertPullRequestArgs = {
   input: RevertPullRequestInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Revoke the migrator role to a user for all organizations under an enterprise account. */
 export type MutationRevokeEnterpriseOrganizationsMigratorRoleArgs = {
   input: RevokeEnterpriseOrganizationsMigratorRoleInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Revoke the migrator role from a user or a team. */
 export type MutationRevokeMigratorRoleArgs = {
   input: RevokeMigratorRoleInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Creates or updates the identity provider for an enterprise. */
 export type MutationSetEnterpriseIdentityProviderArgs = {
   input: SetEnterpriseIdentityProviderInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Set an organization level interaction limit for an organization's public repositories. */
 export type MutationSetOrganizationInteractionLimitArgs = {
   input: SetOrganizationInteractionLimitInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Sets an interaction limit setting for a repository. */
 export type MutationSetRepositoryInteractionLimitArgs = {
   input: SetRepositoryInteractionLimitInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Set a user level interaction limit for an user's public repositories. */
 export type MutationSetUserInteractionLimitArgs = {
   input: SetUserInteractionLimitInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Starts a GitHub Enterprise Importer organization migration. */
 export type MutationStartOrganizationMigrationArgs = {
   input: StartOrganizationMigrationInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Starts a GitHub Enterprise Importer (GEI) repository migration. */
 export type MutationStartRepositoryMigrationArgs = {
   input: StartRepositoryMigrationInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Submits a pending pull request review. */
 export type MutationSubmitPullRequestReviewArgs = {
   input: SubmitPullRequestReviewInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Transfer an organization from one enterprise to another enterprise. */
 export type MutationTransferEnterpriseOrganizationArgs = {
   input: TransferEnterpriseOrganizationInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Transfer an issue to a different repository */
 export type MutationTransferIssueArgs = {
   input: TransferIssueInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Unarchives a ProjectV2Item */
 export type MutationUnarchiveProjectV2ItemArgs = {
   input: UnarchiveProjectV2ItemInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Unarchives a repository. */
 export type MutationUnarchiveRepositoryArgs = {
   input: UnarchiveRepositoryInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Unfollow an organization. */
 export type MutationUnfollowOrganizationArgs = {
   input: UnfollowOrganizationInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Unfollow a user. */
 export type MutationUnfollowUserArgs = {
   input: UnfollowUserInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Unlinks a project from a repository. */
 export type MutationUnlinkProjectV2FromRepositoryArgs = {
   input: UnlinkProjectV2FromRepositoryInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Unlinks a project to a team. */
 export type MutationUnlinkProjectV2FromTeamArgs = {
   input: UnlinkProjectV2FromTeamInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Deletes a repository link from a project. */
 export type MutationUnlinkRepositoryFromProjectArgs = {
   input: UnlinkRepositoryFromProjectInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Unlock a lockable object */
 export type MutationUnlockLockableArgs = {
   input: UnlockLockableInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Unmark a discussion comment as the chosen answer for discussions in an answerable category. */
 export type MutationUnmarkDiscussionCommentAsAnswerArgs = {
   input: UnmarkDiscussionCommentAsAnswerInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Unmark a pull request file as viewed */
 export type MutationUnmarkFileAsViewedArgs = {
   input: UnmarkFileAsViewedInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Unmark an issue as a duplicate of another issue. */
 export type MutationUnmarkIssueAsDuplicateArgs = {
   input: UnmarkIssueAsDuplicateInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Unmark a project as a template. */
 export type MutationUnmarkProjectV2AsTemplateArgs = {
   input: UnmarkProjectV2AsTemplateInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Unminimizes a comment on an Issue, Commit, Pull Request, or Gist */
 export type MutationUnminimizeCommentArgs = {
   input: UnminimizeCommentInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Unpin a pinned issue from a repository */
 export type MutationUnpinIssueArgs = {
   input: UnpinIssueInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Marks a review thread as unresolved. */
 export type MutationUnresolveReviewThreadArgs = {
   input: UnresolveReviewThreadInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Unsubscribes from notifications */
 export type MutationUnsubscribeFromNotificationsArgs = {
   input: UnsubscribeFromNotificationsInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Update a branch protection rule */
 export type MutationUpdateBranchProtectionRuleArgs = {
   input: UpdateBranchProtectionRuleInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Update a check run */
 export type MutationUpdateCheckRunArgs = {
   input: UpdateCheckRunInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Modifies the settings of an existing check suite */
 export type MutationUpdateCheckSuitePreferencesArgs = {
   input: UpdateCheckSuitePreferencesInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Update a discussion */
 export type MutationUpdateDiscussionArgs = {
   input: UpdateDiscussionInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Update the contents of a comment on a Discussion */
 export type MutationUpdateDiscussionCommentArgs = {
   input: UpdateDiscussionCommentInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Updates the role of an enterprise administrator. */
 export type MutationUpdateEnterpriseAdministratorRoleArgs = {
   input: UpdateEnterpriseAdministratorRoleInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Sets whether private repository forks are enabled for an enterprise. */
 export type MutationUpdateEnterpriseAllowPrivateRepositoryForkingSettingArgs = {
   input: UpdateEnterpriseAllowPrivateRepositoryForkingSettingInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Sets the base repository permission for organizations in an enterprise. */
 export type MutationUpdateEnterpriseDefaultRepositoryPermissionSettingArgs = {
   input: UpdateEnterpriseDefaultRepositoryPermissionSettingInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Sets whether organization members with admin permissions on a repository can change repository visibility. */
 export type MutationUpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingArgs = {
   input: UpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Sets the members can create repositories setting for an enterprise. */
 export type MutationUpdateEnterpriseMembersCanCreateRepositoriesSettingArgs = {
   input: UpdateEnterpriseMembersCanCreateRepositoriesSettingInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Sets the members can delete issues setting for an enterprise. */
 export type MutationUpdateEnterpriseMembersCanDeleteIssuesSettingArgs = {
   input: UpdateEnterpriseMembersCanDeleteIssuesSettingInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Sets the members can delete repositories setting for an enterprise. */
 export type MutationUpdateEnterpriseMembersCanDeleteRepositoriesSettingArgs = {
   input: UpdateEnterpriseMembersCanDeleteRepositoriesSettingInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Sets whether members can invite collaborators are enabled for an enterprise. */
 export type MutationUpdateEnterpriseMembersCanInviteCollaboratorsSettingArgs = {
   input: UpdateEnterpriseMembersCanInviteCollaboratorsSettingInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Sets whether or not an organization owner can make purchases. */
 export type MutationUpdateEnterpriseMembersCanMakePurchasesSettingArgs = {
   input: UpdateEnterpriseMembersCanMakePurchasesSettingInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Sets the members can update protected branches setting for an enterprise. */
 export type MutationUpdateEnterpriseMembersCanUpdateProtectedBranchesSettingArgs = {
   input: UpdateEnterpriseMembersCanUpdateProtectedBranchesSettingInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Sets the members can view dependency insights for an enterprise. */
 export type MutationUpdateEnterpriseMembersCanViewDependencyInsightsSettingArgs = {
   input: UpdateEnterpriseMembersCanViewDependencyInsightsSettingInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Sets whether organization projects are enabled for an enterprise. */
 export type MutationUpdateEnterpriseOrganizationProjectsSettingArgs = {
   input: UpdateEnterpriseOrganizationProjectsSettingInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Updates the role of an enterprise owner with an organization. */
 export type MutationUpdateEnterpriseOwnerOrganizationRoleArgs = {
   input: UpdateEnterpriseOwnerOrganizationRoleInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Updates an enterprise's profile. */
 export type MutationUpdateEnterpriseProfileArgs = {
   input: UpdateEnterpriseProfileInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Sets whether repository projects are enabled for a enterprise. */
 export type MutationUpdateEnterpriseRepositoryProjectsSettingArgs = {
   input: UpdateEnterpriseRepositoryProjectsSettingInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Sets whether team discussions are enabled for an enterprise. */
 export type MutationUpdateEnterpriseTeamDiscussionsSettingArgs = {
   input: UpdateEnterpriseTeamDiscussionsSettingInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Sets whether two factor authentication is required for all users in an enterprise. */
 export type MutationUpdateEnterpriseTwoFactorAuthenticationRequiredSettingArgs = {
   input: UpdateEnterpriseTwoFactorAuthenticationRequiredSettingInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Updates an environment. */
 export type MutationUpdateEnvironmentArgs = {
   input: UpdateEnvironmentInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Sets whether an IP allow list is enabled on an owner. */
 export type MutationUpdateIpAllowListEnabledSettingArgs = {
   input: UpdateIpAllowListEnabledSettingInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Updates an IP allow list entry. */
 export type MutationUpdateIpAllowListEntryArgs = {
   input: UpdateIpAllowListEntryInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Sets whether IP allow list configuration for installed GitHub Apps is enabled on an owner. */
 export type MutationUpdateIpAllowListForInstalledAppsEnabledSettingArgs = {
   input: UpdateIpAllowListForInstalledAppsEnabledSettingInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Updates an Issue. */
 export type MutationUpdateIssueArgs = {
   input: UpdateIssueInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Updates an IssueComment object. */
 export type MutationUpdateIssueCommentArgs = {
   input: UpdateIssueCommentInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Updates an existing label. */
 export type MutationUpdateLabelArgs = {
   input: UpdateLabelInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Update the setting to restrict notifications to only verified or approved domains available to an owner. */
 export type MutationUpdateNotificationRestrictionSettingArgs = {
   input: UpdateNotificationRestrictionSettingInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Sets whether private repository forks are enabled for an organization. */
 export type MutationUpdateOrganizationAllowPrivateRepositoryForkingSettingArgs = {
   input: UpdateOrganizationAllowPrivateRepositoryForkingSettingInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Sets whether contributors are required to sign off on web-based commits for repositories in an organization. */
 export type MutationUpdateOrganizationWebCommitSignoffSettingArgs = {
   input: UpdateOrganizationWebCommitSignoffSettingInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Toggle the setting for your GitHub Sponsors profile that allows other GitHub accounts to sponsor you on GitHub while paying for the sponsorship on Patreon. Only applicable when you have a GitHub Sponsors profile and have connected your GitHub account with Patreon. */
 export type MutationUpdatePatreonSponsorabilityArgs = {
   input: UpdatePatreonSponsorabilityInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Updates an existing project. */
 export type MutationUpdateProjectArgs = {
   input: UpdateProjectInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Updates an existing project card. */
 export type MutationUpdateProjectCardArgs = {
   input: UpdateProjectCardInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Updates an existing project column. */
 export type MutationUpdateProjectColumnArgs = {
   input: UpdateProjectColumnInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Updates an existing project. */
 export type MutationUpdateProjectV2Args = {
   input: UpdateProjectV2Input;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Update the collaborators on a team or a project */
 export type MutationUpdateProjectV2CollaboratorsArgs = {
   input: UpdateProjectV2CollaboratorsInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Updates a draft issue within a Project. */
 export type MutationUpdateProjectV2DraftIssueArgs = {
   input: UpdateProjectV2DraftIssueInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** This mutation updates the value of a field for an item in a Project. Currently only single-select, text, number, date, and iteration fields are supported. */
 export type MutationUpdateProjectV2ItemFieldValueArgs = {
   input: UpdateProjectV2ItemFieldValueInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** This mutation updates the position of the item in the project, where the position represents the priority of an item. */
 export type MutationUpdateProjectV2ItemPositionArgs = {
   input: UpdateProjectV2ItemPositionInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Updates a status update within a Project. */
 export type MutationUpdateProjectV2StatusUpdateArgs = {
   input: UpdateProjectV2StatusUpdateInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Update a pull request */
 export type MutationUpdatePullRequestArgs = {
   input: UpdatePullRequestInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Merge or Rebase HEAD from upstream branch into pull request branch */
 export type MutationUpdatePullRequestBranchArgs = {
   input: UpdatePullRequestBranchInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Updates the body of a pull request review. */
 export type MutationUpdatePullRequestReviewArgs = {
   input: UpdatePullRequestReviewInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Updates a pull request review comment. */
 export type MutationUpdatePullRequestReviewCommentArgs = {
   input: UpdatePullRequestReviewCommentInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Update a Git Ref. */
 export type MutationUpdateRefArgs = {
   input: UpdateRefInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/**
+ * Creates, updates and/or deletes multiple refs in a repository.
+ *
+ * This mutation takes a list of `RefUpdate`s and performs these updates
+ * on the repository. All updates are performed atomically, meaning that
+ * if one of them is rejected, no other ref will be modified.
+ *
+ * `RefUpdate.beforeOid` specifies that the given reference needs to point
+ * to the given value before performing any updates. A value of
+ * `0000000000000000000000000000000000000000` can be used to verify that
+ * the references should not exist.
+ *
+ * `RefUpdate.afterOid` specifies the value that the given reference
+ * will point to after performing all updates. A value of
+ * `0000000000000000000000000000000000000000` can be used to delete a
+ * reference.
+ *
+ * If `RefUpdate.force` is set to `true`, a non-fast-forward updates
+ * for the given reference will be allowed.
+ *
+ */
 export type MutationUpdateRefsArgs = {
   input: UpdateRefsInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Update information about a repository. */
 export type MutationUpdateRepositoryArgs = {
   input: UpdateRepositoryInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Update a repository ruleset */
 export type MutationUpdateRepositoryRulesetArgs = {
   input: UpdateRepositoryRulesetInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Sets whether contributors are required to sign off on web-based commits for a repository. */
 export type MutationUpdateRepositoryWebCommitSignoffSettingArgs = {
   input: UpdateRepositoryWebCommitSignoffSettingInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Change visibility of your sponsorship and opt in or out of email updates from the maintainer. */
 export type MutationUpdateSponsorshipPreferencesArgs = {
   input: UpdateSponsorshipPreferencesInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Updates the state for subscribable subjects. */
 export type MutationUpdateSubscriptionArgs = {
   input: UpdateSubscriptionInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Updates a team discussion. */
 export type MutationUpdateTeamDiscussionArgs = {
   input: UpdateTeamDiscussionInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Updates a discussion comment. */
 export type MutationUpdateTeamDiscussionCommentArgs = {
   input: UpdateTeamDiscussionCommentInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Updates team review assignment. */
 export type MutationUpdateTeamReviewAssignmentArgs = {
   input: UpdateTeamReviewAssignmentInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Update team repository. */
 export type MutationUpdateTeamsRepositoryArgs = {
   input: UpdateTeamsRepositoryInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Replaces the repository's topics with the given topics. */
 export type MutationUpdateTopicsArgs = {
   input: UpdateTopicsInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Updates an existing user list. */
 export type MutationUpdateUserListArgs = {
   input: UpdateUserListInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Updates which of the viewer's lists an item belongs to */
 export type MutationUpdateUserListsForItemArgs = {
   input: UpdateUserListsForItemInput;
 };
 
 
-/** The root query for implementing GraphQL mutations. */
+/** Verify that a verifiable domain has the expected DNS record. */
 export type MutationVerifyVerifiableDomainArgs = {
   input: VerifyVerifiableDomainInput;
 };
@@ -13138,7 +13210,7 @@ export type OidcProvider = Node & {
 };
 
 
-/** An OIDC identity provider configured to provision identities for an enterprise. Visible to enterprise owners or enterprise owners' personal access tokens (classic) with read:enterprise or admin:enterprise scope. */
+/** ExternalIdentities provisioned by this identity provider. */
 export type OidcProviderExternalIdentitiesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -14880,13 +14952,13 @@ export type Organization = Actor & AnnouncementBanner & MemberStatusable & Node 
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** Determine if this repository owner has any items that can be pinned to their profile. */
 export type OrganizationAnyPinnableItemsArgs = {
   type?: InputMaybe<PinnableItemType>;
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** Audit log entries of the organization */
 export type OrganizationAuditLogArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -14897,13 +14969,13 @@ export type OrganizationAuditLogArgs = {
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** A URL pointing to the organization's public avatar. */
 export type OrganizationAvatarUrlArgs = {
   size?: InputMaybe<Scalars['Int']['input']>;
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** A list of domains owned by the organization. */
 export type OrganizationDomainsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -14915,7 +14987,7 @@ export type OrganizationDomainsArgs = {
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** A list of owners of the organization's enterprise account. */
 export type OrganizationEnterpriseOwnersArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -14927,7 +14999,7 @@ export type OrganizationEnterpriseOwnersArgs = {
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** The IP addresses that are allowed to access resources owned by the organization. */
 export type OrganizationIpAllowListEntriesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -14937,13 +15009,13 @@ export type OrganizationIpAllowListEntriesArgs = {
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** Whether the given account is sponsoring this user/organization. */
 export type OrganizationIsSponsoredByArgs = {
   accountLogin: Scalars['String']['input'];
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** Calculate how much each sponsor has ever paid total to this maintainer via GitHub Sponsors. Does not include sponsorships paid via Patreon. */
 export type OrganizationLifetimeReceivedSponsorshipValuesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -14953,7 +15025,7 @@ export type OrganizationLifetimeReceivedSponsorshipValuesArgs = {
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** A list of all mannequins for this organization. */
 export type OrganizationMannequinsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -14964,7 +15036,7 @@ export type OrganizationMannequinsArgs = {
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** Get the status messages members of this entity have set that are either public or visible only to the organization. */
 export type OrganizationMemberStatusesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -14974,7 +15046,7 @@ export type OrganizationMemberStatusesArgs = {
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** A list of users who are members of this organization. */
 export type OrganizationMembersWithRoleArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -14983,7 +15055,7 @@ export type OrganizationMembersWithRoleArgs = {
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** A list of packages under the owner. */
 export type OrganizationPackagesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -14996,7 +15068,7 @@ export type OrganizationPackagesArgs = {
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** A list of users who have been invited to join this organization. */
 export type OrganizationPendingMembersArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -15005,7 +15077,7 @@ export type OrganizationPendingMembersArgs = {
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** A list of repositories and gists this profile owner can pin to their profile. */
 export type OrganizationPinnableItemsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -15015,7 +15087,7 @@ export type OrganizationPinnableItemsArgs = {
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** A list of repositories and gists this profile owner has pinned to their profile */
 export type OrganizationPinnedItemsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -15025,19 +15097,19 @@ export type OrganizationPinnedItemsArgs = {
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** Find project by number. */
 export type OrganizationProjectArgs = {
   number: Scalars['Int']['input'];
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** Find a project by number. */
 export type OrganizationProjectV2Args = {
   number: Scalars['Int']['input'];
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** A list of projects under the owner. */
 export type OrganizationProjectsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -15049,7 +15121,7 @@ export type OrganizationProjectsArgs = {
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** A list of projects under the owner. */
 export type OrganizationProjectsV2Args = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -15061,7 +15133,7 @@ export type OrganizationProjectsV2Args = {
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** Recent projects that this user has modified in the context of the owner. */
 export type OrganizationRecentProjectsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -15070,7 +15142,7 @@ export type OrganizationRecentProjectsArgs = {
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** A list of repositories that the user owns. */
 export type OrganizationRepositoriesArgs = {
   affiliations?: InputMaybe<Array<InputMaybe<RepositoryAffiliation>>>;
   after?: InputMaybe<Scalars['String']['input']>;
@@ -15088,14 +15160,14 @@ export type OrganizationRepositoriesArgs = {
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** Find Repository. */
 export type OrganizationRepositoryArgs = {
   followRenames?: InputMaybe<Scalars['Boolean']['input']>;
   name: Scalars['String']['input'];
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** Discussion comments this user has authored. */
 export type OrganizationRepositoryDiscussionCommentsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -15106,7 +15178,7 @@ export type OrganizationRepositoryDiscussionCommentsArgs = {
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** Discussions this user has started. */
 export type OrganizationRepositoryDiscussionsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   answered?: InputMaybe<Scalars['Boolean']['input']>;
@@ -15119,7 +15191,7 @@ export type OrganizationRepositoryDiscussionsArgs = {
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** A list of all repository migrations for this organization. */
 export type OrganizationRepositoryMigrationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -15131,13 +15203,13 @@ export type OrganizationRepositoryMigrationsArgs = {
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** Returns a single ruleset from the current organization by ID. */
 export type OrganizationRulesetArgs = {
   databaseId: Scalars['Int']['input'];
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** A list of rulesets for this organization. */
 export type OrganizationRulesetsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -15147,7 +15219,7 @@ export type OrganizationRulesetsArgs = {
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** List of users and organizations this entity is sponsoring. */
 export type OrganizationSponsoringArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -15157,7 +15229,7 @@ export type OrganizationSponsoringArgs = {
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** List of sponsors for this user or organization. */
 export type OrganizationSponsorsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -15168,7 +15240,7 @@ export type OrganizationSponsorsArgs = {
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** Events involving this sponsorable, such as new sponsorships. */
 export type OrganizationSponsorsActivitiesArgs = {
   actions?: InputMaybe<Array<SponsorsActivityAction>>;
   after?: InputMaybe<Scalars['String']['input']>;
@@ -15184,19 +15256,19 @@ export type OrganizationSponsorsActivitiesArgs = {
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** The sponsorship from the viewer to this user/organization; that is, the sponsorship where you're the sponsor. */
 export type OrganizationSponsorshipForViewerAsSponsorArgs = {
   activeOnly?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** The sponsorship from this user/organization to the viewer; that is, the sponsorship you're receiving. */
 export type OrganizationSponsorshipForViewerAsSponsorableArgs = {
   activeOnly?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** List of sponsorship updates sent from this sponsorable to sponsors. */
 export type OrganizationSponsorshipNewslettersArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -15206,7 +15278,7 @@ export type OrganizationSponsorshipNewslettersArgs = {
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** The sponsorships where this user or organization is the maintainer receiving the funds. */
 export type OrganizationSponsorshipsAsMaintainerArgs = {
   activeOnly?: InputMaybe<Scalars['Boolean']['input']>;
   after?: InputMaybe<Scalars['String']['input']>;
@@ -15218,7 +15290,7 @@ export type OrganizationSponsorshipsAsMaintainerArgs = {
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** The sponsorships where this user or organization is the funder. */
 export type OrganizationSponsorshipsAsSponsorArgs = {
   activeOnly?: InputMaybe<Scalars['Boolean']['input']>;
   after?: InputMaybe<Scalars['String']['input']>;
@@ -15230,13 +15302,13 @@ export type OrganizationSponsorshipsAsSponsorArgs = {
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** Find an organization's team by its slug. */
 export type OrganizationTeamArgs = {
   slug: Scalars['String']['input'];
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** A list of teams in this organization. */
 export type OrganizationTeamsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -15253,7 +15325,7 @@ export type OrganizationTeamsArgs = {
 };
 
 
-/** An account on GitHub, with one or more owners, that has repositories, members and teams. */
+/** The amount in United States cents (e.g., 500 = $5.00 USD) that this entity has spent on GitHub to fund sponsorships. Only returns a value when viewed by the user themselves or by a user who can manage sponsorships for the requested organization. */
 export type OrganizationTotalSponsorshipAmountAsSponsorInCentsArgs = {
   since?: InputMaybe<Scalars['DateTime']['input']>;
   sponsorableLogins?: InputMaybe<Array<Scalars['String']['input']>>;
@@ -15365,7 +15437,7 @@ export type OrganizationIdentityProvider = Node & {
 };
 
 
-/** An Identity Provider configured to provision SAML and SCIM identities for Organizations. Visible to (1) organization owners, (2) organization owners' personal access tokens (classic) with read:org or admin:org scope, (3) GitHub App with an installation token with read or write access to members. */
+/** External Identities provisioned by this Identity Provider */
 export type OrganizationIdentityProviderExternalIdentitiesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -15588,7 +15660,7 @@ export type OrganizationTeamsHovercardContext = HovercardContext & {
 };
 
 
-/** An organization teams hovercard context */
+/** Teams in this organization the user is a member of that are relevant */
 export type OrganizationTeamsHovercardContextRelevantTeamsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -15610,7 +15682,7 @@ export type OrganizationsHovercardContext = HovercardContext & {
 };
 
 
-/** An organization list hovercard context */
+/** Organizations this user is a member of that are relevant */
 export type OrganizationsHovercardContextRelevantOrganizationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -15641,13 +15713,13 @@ export type Package = Node & {
 };
 
 
-/** Information for an uploaded package. */
+/** Find package version by version string. */
 export type PackageVersionArgs = {
   version: Scalars['String']['input'];
 };
 
 
-/** Information for an uploaded package. */
+/** list of versions for this package */
 export type PackageVersionsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -15760,7 +15832,7 @@ export type PackageOwner = {
 };
 
 
-/** Represents an owner of a package. */
+/** A list of packages under the owner. */
 export type PackageOwnerPackagesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -15849,7 +15921,7 @@ export type PackageVersion = Node & {
 };
 
 
-/** Information about a specific package version. */
+/** List of files associated with this package version */
 export type PackageVersionFilesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -16331,7 +16403,7 @@ export type ProfileItemShowcase = {
 };
 
 
-/** A curatable list of repositories relating to a repository owner, which defaults to showing the most popular repositories they own. */
+/** The repositories and gists in the showcase. If the profile owner has any pinned items, those will be returned. Otherwise, the profile owner's popular repositories will be returned. */
 export type ProfileItemShowcaseItemsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -16368,13 +16440,13 @@ export type ProfileOwner = {
 };
 
 
-/** Represents any entity on GitHub that has a profile page. */
+/** Determine if this repository owner has any items that can be pinned to their profile. */
 export type ProfileOwnerAnyPinnableItemsArgs = {
   type?: InputMaybe<PinnableItemType>;
 };
 
 
-/** Represents any entity on GitHub that has a profile page. */
+/** A list of repositories and gists this profile owner can pin to their profile. */
 export type ProfileOwnerPinnableItemsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -16384,7 +16456,7 @@ export type ProfileOwnerPinnableItemsArgs = {
 };
 
 
-/** Represents any entity on GitHub that has a profile page. */
+/** A list of repositories and gists this profile owner has pinned to their profile */
 export type ProfileOwnerPinnedItemsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -16441,7 +16513,7 @@ export type Project = Closable & Node & Updatable & {
 };
 
 
-/** Projects manage issues, pull requests and notes within a project owner. */
+/** List of columns in the project */
 export type ProjectColumnsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -16450,7 +16522,7 @@ export type ProjectColumnsArgs = {
 };
 
 
-/** Projects manage issues, pull requests and notes within a project owner. */
+/** List of pending cards in this project */
 export type ProjectPendingCardsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   archivedStates?: InputMaybe<Array<InputMaybe<ProjectCardArchivedState>>>;
@@ -16573,7 +16645,7 @@ export type ProjectColumn = Node & {
 };
 
 
-/** A column inside a project. */
+/** List of cards in the column */
 export type ProjectColumnCardsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   archivedStates?: InputMaybe<Array<InputMaybe<ProjectCardArchivedState>>>;
@@ -16681,13 +16753,13 @@ export type ProjectOwner = {
 };
 
 
-/** Represents an owner of a Project. */
+/** Find project by number. */
 export type ProjectOwnerProjectArgs = {
   number: Scalars['Int']['input'];
 };
 
 
-/** Represents an owner of a Project. */
+/** A list of projects under the owner. */
 export type ProjectOwnerProjectsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -16801,13 +16873,13 @@ export type ProjectV2 = Closable & Node & Updatable & {
 };
 
 
-/** New projects that manage issues, pull requests and drafts using tables and boards. */
+/** A field of the project */
 export type ProjectV2FieldArgs = {
   name: Scalars['String']['input'];
 };
 
 
-/** New projects that manage issues, pull requests and drafts using tables and boards. */
+/** List of fields and their constraints in the project */
 export type ProjectV2FieldsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -16817,7 +16889,7 @@ export type ProjectV2FieldsArgs = {
 };
 
 
-/** New projects that manage issues, pull requests and drafts using tables and boards. */
+/** List of items in the project */
 export type ProjectV2ItemsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -16827,7 +16899,7 @@ export type ProjectV2ItemsArgs = {
 };
 
 
-/** New projects that manage issues, pull requests and drafts using tables and boards. */
+/** The repositories the project is linked to. */
 export type ProjectV2RepositoriesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -16837,7 +16909,7 @@ export type ProjectV2RepositoriesArgs = {
 };
 
 
-/** New projects that manage issues, pull requests and drafts using tables and boards. */
+/** List of the status updates in the project. */
 export type ProjectV2StatusUpdatesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -16847,7 +16919,7 @@ export type ProjectV2StatusUpdatesArgs = {
 };
 
 
-/** New projects that manage issues, pull requests and drafts using tables and boards. */
+/** The teams the project is linked to. */
 export type ProjectV2TeamsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -16857,13 +16929,13 @@ export type ProjectV2TeamsArgs = {
 };
 
 
-/** New projects that manage issues, pull requests and drafts using tables and boards. */
+/** A view of the project */
 export type ProjectV2ViewArgs = {
   number: Scalars['Int']['input'];
 };
 
 
-/** New projects that manage issues, pull requests and drafts using tables and boards. */
+/** List of views in the project */
 export type ProjectV2ViewsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -16873,13 +16945,13 @@ export type ProjectV2ViewsArgs = {
 };
 
 
-/** New projects that manage issues, pull requests and drafts using tables and boards. */
+/** A workflow of the project */
 export type ProjectV2WorkflowArgs = {
   number: Scalars['Int']['input'];
 };
 
 
-/** New projects that manage issues, pull requests and drafts using tables and boards. */
+/** List of the workflows in the project */
 export type ProjectV2WorkflowsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -17141,13 +17213,13 @@ export type ProjectV2Item = Node & {
 };
 
 
-/** An item within a Project. */
+/** The field value of the first project field which matches the 'name' argument that is set on the item. */
 export type ProjectV2ItemFieldValueByNameArgs = {
   name: Scalars['String']['input'];
 };
 
 
-/** An item within a Project. */
+/** The field values that are set on the item. */
 export type ProjectV2ItemFieldValuesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -17241,7 +17313,7 @@ export type ProjectV2ItemFieldLabelValue = {
 };
 
 
-/** The value of the labels field in a Project item. */
+/** Labels value of a field */
 export type ProjectV2ItemFieldLabelValueLabelsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -17289,7 +17361,7 @@ export type ProjectV2ItemFieldPullRequestValue = {
 };
 
 
-/** The value of a pull request field in a Project item. */
+/** The pull requests for this field */
 export type ProjectV2ItemFieldPullRequestValuePullRequestsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -17317,7 +17389,7 @@ export type ProjectV2ItemFieldReviewerValue = {
 };
 
 
-/** The value of a reviewers field in a Project item. */
+/** The reviewers for this field. */
 export type ProjectV2ItemFieldReviewerValueReviewersArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -17387,7 +17459,7 @@ export type ProjectV2ItemFieldUserValue = {
 };
 
 
-/** The value of a user field in a Project item. */
+/** The users for this field */
 export type ProjectV2ItemFieldUserValueUsersArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -17558,13 +17630,13 @@ export type ProjectV2Owner = {
 };
 
 
-/** Represents an owner of a project. */
+/** Find a project by number. */
 export type ProjectV2OwnerProjectV2Args = {
   number: Scalars['Int']['input'];
 };
 
 
-/** Represents an owner of a project. */
+/** A list of projects under the owner. */
 export type ProjectV2OwnerProjectsV2Args = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -17592,7 +17664,7 @@ export type ProjectV2Recent = {
 };
 
 
-/** Recent projects for the owner. */
+/** Recent projects that this user has modified in the context of the owner. */
 export type ProjectV2RecentRecentProjectsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -17634,7 +17706,7 @@ export type ProjectV2SingleSelectField = Node & ProjectV2FieldCommon & {
 };
 
 
-/** A single select field inside a project. */
+/** Options for the single select field */
 export type ProjectV2SingleSelectFieldOptionsArgs = {
   names?: InputMaybe<Array<Scalars['String']['input']>>;
 };
@@ -17885,7 +17957,7 @@ export type ProjectV2View = Node & {
 };
 
 
-/** A view within a ProjectV2. */
+/** The view's visible fields. */
 export type ProjectV2ViewFieldsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -17895,7 +17967,7 @@ export type ProjectV2ViewFieldsArgs = {
 };
 
 
-/** A view within a ProjectV2. */
+/** The view's group-by field. */
 export type ProjectV2ViewGroupByArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -17905,7 +17977,7 @@ export type ProjectV2ViewGroupByArgs = {
 };
 
 
-/** A view within a ProjectV2. */
+/** The view's group-by field. */
 export type ProjectV2ViewGroupByFieldsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -17915,7 +17987,7 @@ export type ProjectV2ViewGroupByFieldsArgs = {
 };
 
 
-/** A view within a ProjectV2. */
+/** The view's sort-by config. */
 export type ProjectV2ViewSortByArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -17924,7 +17996,7 @@ export type ProjectV2ViewSortByArgs = {
 };
 
 
-/** A view within a ProjectV2. */
+/** The view's sort-by config. */
 export type ProjectV2ViewSortByFieldsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -17933,7 +18005,7 @@ export type ProjectV2ViewSortByFieldsArgs = {
 };
 
 
-/** A view within a ProjectV2. */
+/** The view's vertical-group-by field. */
 export type ProjectV2ViewVerticalGroupByArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -17943,7 +18015,7 @@ export type ProjectV2ViewVerticalGroupByArgs = {
 };
 
 
-/** A view within a ProjectV2. */
+/** The view's vertical-group-by field. */
 export type ProjectV2ViewVerticalGroupByFieldsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -17953,7 +18025,7 @@ export type ProjectV2ViewVerticalGroupByFieldsArgs = {
 };
 
 
-/** A view within a ProjectV2. */
+/** The view's visible fields. */
 export type ProjectV2ViewVisibleFieldsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -18382,7 +18454,7 @@ export type PullRequest = Assignable & Closable & Comment & Labelable & Lockable
 };
 
 
-/** A repository pull request. */
+/** A list of Users assigned to this object. */
 export type PullRequestAssigneesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -18391,7 +18463,7 @@ export type PullRequestAssigneesArgs = {
 };
 
 
-/** A repository pull request. */
+/** List of issues that were may be closed by this pull request */
 export type PullRequestClosingIssuesReferencesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -18402,7 +18474,7 @@ export type PullRequestClosingIssuesReferencesArgs = {
 };
 
 
-/** A repository pull request. */
+/** A list of comments associated with the pull request. */
 export type PullRequestCommentsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -18412,7 +18484,7 @@ export type PullRequestCommentsArgs = {
 };
 
 
-/** A repository pull request. */
+/** A list of commits present in this pull request's head branch not present in the base branch. */
 export type PullRequestCommitsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -18421,7 +18493,7 @@ export type PullRequestCommitsArgs = {
 };
 
 
-/** A repository pull request. */
+/** Lists the files changed within this pull request. */
 export type PullRequestFilesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -18430,13 +18502,13 @@ export type PullRequestFilesArgs = {
 };
 
 
-/** A repository pull request. */
+/** The hovercard information for this issue */
 export type PullRequestHovercardArgs = {
   includeNotificationContexts?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
-/** A repository pull request. */
+/** A list of labels associated with the object. */
 export type PullRequestLabelsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -18446,7 +18518,7 @@ export type PullRequestLabelsArgs = {
 };
 
 
-/** A repository pull request. */
+/** A list of latest reviews per user associated with the pull request. */
 export type PullRequestLatestOpinionatedReviewsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -18456,7 +18528,7 @@ export type PullRequestLatestOpinionatedReviewsArgs = {
 };
 
 
-/** A repository pull request. */
+/** A list of latest reviews per user associated with the pull request that are not also pending review. */
 export type PullRequestLatestReviewsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -18465,7 +18537,7 @@ export type PullRequestLatestReviewsArgs = {
 };
 
 
-/** A repository pull request. */
+/** A list of Users that are participating in the Pull Request conversation. */
 export type PullRequestParticipantsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -18474,7 +18546,7 @@ export type PullRequestParticipantsArgs = {
 };
 
 
-/** A repository pull request. */
+/** List of project cards associated with this pull request. */
 export type PullRequestProjectCardsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   archivedStates?: InputMaybe<Array<InputMaybe<ProjectCardArchivedState>>>;
@@ -18484,7 +18556,7 @@ export type PullRequestProjectCardsArgs = {
 };
 
 
-/** A repository pull request. */
+/** List of project items associated with this pull request. */
 export type PullRequestProjectItemsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -18494,13 +18566,13 @@ export type PullRequestProjectItemsArgs = {
 };
 
 
-/** A repository pull request. */
+/** Find a project by number. */
 export type PullRequestProjectV2Args = {
   number: Scalars['Int']['input'];
 };
 
 
-/** A repository pull request. */
+/** A list of projects under the owner. */
 export type PullRequestProjectsV2Args = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -18512,7 +18584,7 @@ export type PullRequestProjectsV2Args = {
 };
 
 
-/** A repository pull request. */
+/** A list of Reactions left on the Issue. */
 export type PullRequestReactionsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -18523,7 +18595,7 @@ export type PullRequestReactionsArgs = {
 };
 
 
-/** A repository pull request. */
+/** A list of review requests associated with the pull request. */
 export type PullRequestReviewRequestsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -18532,7 +18604,7 @@ export type PullRequestReviewRequestsArgs = {
 };
 
 
-/** A repository pull request. */
+/** The list of all review threads for this pull request. */
 export type PullRequestReviewThreadsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -18541,7 +18613,7 @@ export type PullRequestReviewThreadsArgs = {
 };
 
 
-/** A repository pull request. */
+/** A list of reviews associated with the pull request. */
 export type PullRequestReviewsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   author?: InputMaybe<Scalars['String']['input']>;
@@ -18552,7 +18624,7 @@ export type PullRequestReviewsArgs = {
 };
 
 
-/** A repository pull request. */
+/** A list of events, comments, commits, etc. associated with the pull request. */
 export type PullRequestTimelineArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -18562,7 +18634,7 @@ export type PullRequestTimelineArgs = {
 };
 
 
-/** A repository pull request. */
+/** A list of events, comments, commits, etc. associated with the pull request. */
 export type PullRequestTimelineItemsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -18574,7 +18646,7 @@ export type PullRequestTimelineItemsArgs = {
 };
 
 
-/** A repository pull request. */
+/** A list of edits to this content. */
 export type PullRequestUserContentEditsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -18583,13 +18655,13 @@ export type PullRequestUserContentEditsArgs = {
 };
 
 
-/** A repository pull request. */
+/** The merge body text for the viewer and method. */
 export type PullRequestViewerMergeBodyTextArgs = {
   mergeType?: InputMaybe<PullRequestMergeMethod>;
 };
 
 
-/** A repository pull request. */
+/** The merge headline text for the viewer and method. */
 export type PullRequestViewerMergeHeadlineTextArgs = {
   mergeType?: InputMaybe<PullRequestMergeMethod>;
 };
@@ -18674,7 +18746,7 @@ export type PullRequestCommitCommentThread = Node & RepositoryNode & {
 };
 
 
-/** Represents a commit comment thread part of a pull request. */
+/** The comments that exist in this thread. */
 export type PullRequestCommitCommentThreadCommentsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -18727,7 +18799,7 @@ export type PullRequestContributionsByRepository = {
 };
 
 
-/** This aggregates pull requests opened by a user within one repository. */
+/** The pull request contributions. */
 export type PullRequestContributionsByRepositoryContributionsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -18881,7 +18953,7 @@ export type PullRequestReview = Comment & Deletable & Minimizable & Node & React
 };
 
 
-/** A review object for a given pull request. */
+/** A list of review comments for the current pull request review. */
 export type PullRequestReviewCommentsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -18890,7 +18962,7 @@ export type PullRequestReviewCommentsArgs = {
 };
 
 
-/** A review object for a given pull request. */
+/** A list of teams that this review was made on behalf of. */
 export type PullRequestReviewOnBehalfOfArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -18899,7 +18971,7 @@ export type PullRequestReviewOnBehalfOfArgs = {
 };
 
 
-/** A review object for a given pull request. */
+/** A list of Reactions left on the Issue. */
 export type PullRequestReviewReactionsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -18910,7 +18982,7 @@ export type PullRequestReviewReactionsArgs = {
 };
 
 
-/** A review object for a given pull request. */
+/** A list of edits to this content. */
 export type PullRequestReviewUserContentEditsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -19025,7 +19097,7 @@ export type PullRequestReviewComment = Comment & Deletable & Minimizable & Node 
 };
 
 
-/** A review comment associated with a given repository pull request. */
+/** A list of Reactions left on the Issue. */
 export type PullRequestReviewCommentReactionsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -19036,7 +19108,7 @@ export type PullRequestReviewCommentReactionsArgs = {
 };
 
 
-/** A review comment associated with a given repository pull request. */
+/** A list of edits to this content. */
 export type PullRequestReviewCommentUserContentEditsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -19097,7 +19169,7 @@ export type PullRequestReviewContributionsByRepository = {
 };
 
 
-/** This aggregates pull request reviews made by a user within one repository. */
+/** The pull request review contributions. */
 export type PullRequestReviewContributionsByRepositoryContributionsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -19195,7 +19267,7 @@ export type PullRequestReviewThread = Node & {
 };
 
 
-/** A threaded list of comments for a given pull request. */
+/** A list of pull request comments associated with the thread. */
 export type PullRequestReviewThreadCommentsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -19306,7 +19378,7 @@ export type PullRequestThread = Node & {
 };
 
 
-/** A threaded list of comments for a given pull request. */
+/** A list of pull request comments associated with the thread. */
 export type PullRequestThreadCommentsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -19618,20 +19690,20 @@ export type Query = {
 };
 
 
-/** The query root of GitHub's GraphQL interface. */
+/** Look up a code of conduct by its key */
 export type QueryCodeOfConductArgs = {
   key: Scalars['String']['input'];
 };
 
 
-/** The query root of GitHub's GraphQL interface. */
+/** Look up an enterprise by URL slug. */
 export type QueryEnterpriseArgs = {
   invitationToken?: InputMaybe<Scalars['String']['input']>;
   slug: Scalars['String']['input'];
 };
 
 
-/** The query root of GitHub's GraphQL interface. */
+/** Look up a pending enterprise administrator invitation by invitee, enterprise and role. */
 export type QueryEnterpriseAdministratorInvitationArgs = {
   enterpriseSlug: Scalars['String']['input'];
   role: EnterpriseAdministratorRole;
@@ -19639,32 +19711,32 @@ export type QueryEnterpriseAdministratorInvitationArgs = {
 };
 
 
-/** The query root of GitHub's GraphQL interface. */
+/** Look up a pending enterprise administrator invitation by invitation token. */
 export type QueryEnterpriseAdministratorInvitationByTokenArgs = {
   invitationToken: Scalars['String']['input'];
 };
 
 
-/** The query root of GitHub's GraphQL interface. */
+/** Look up a pending enterprise unaffiliated member invitation by invitee and enterprise. */
 export type QueryEnterpriseMemberInvitationArgs = {
   enterpriseSlug: Scalars['String']['input'];
   userLogin: Scalars['String']['input'];
 };
 
 
-/** The query root of GitHub's GraphQL interface. */
+/** Look up a pending enterprise unaffiliated member invitation by invitation token. */
 export type QueryEnterpriseMemberInvitationByTokenArgs = {
   invitationToken: Scalars['String']['input'];
 };
 
 
-/** The query root of GitHub's GraphQL interface. */
+/** Look up an open source license by its key */
 export type QueryLicenseArgs = {
   key: Scalars['String']['input'];
 };
 
 
-/** The query root of GitHub's GraphQL interface. */
+/** Get alphabetically sorted list of Marketplace categories */
 export type QueryMarketplaceCategoriesArgs = {
   excludeEmpty?: InputMaybe<Scalars['Boolean']['input']>;
   excludeSubcategories?: InputMaybe<Scalars['Boolean']['input']>;
@@ -19672,20 +19744,20 @@ export type QueryMarketplaceCategoriesArgs = {
 };
 
 
-/** The query root of GitHub's GraphQL interface. */
+/** Look up a Marketplace category by its slug. */
 export type QueryMarketplaceCategoryArgs = {
   slug: Scalars['String']['input'];
   useTopicAliases?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
-/** The query root of GitHub's GraphQL interface. */
+/** Look up a single Marketplace listing */
 export type QueryMarketplaceListingArgs = {
   slug: Scalars['String']['input'];
 };
 
 
-/** The query root of GitHub's GraphQL interface. */
+/** Look up Marketplace listings */
 export type QueryMarketplaceListingsArgs = {
   adminId?: InputMaybe<Scalars['ID']['input']>;
   after?: InputMaybe<Scalars['String']['input']>;
@@ -19703,31 +19775,31 @@ export type QueryMarketplaceListingsArgs = {
 };
 
 
-/** The query root of GitHub's GraphQL interface. */
+/** Fetches an object given its ID. */
 export type QueryNodeArgs = {
   id: Scalars['ID']['input'];
 };
 
 
-/** The query root of GitHub's GraphQL interface. */
+/** Lookup nodes by a list of IDs. */
 export type QueryNodesArgs = {
   ids: Array<Scalars['ID']['input']>;
 };
 
 
-/** The query root of GitHub's GraphQL interface. */
+/** Lookup a organization by login. */
 export type QueryOrganizationArgs = {
   login: Scalars['String']['input'];
 };
 
 
-/** The query root of GitHub's GraphQL interface. */
+/** The client's rate limit information. */
 export type QueryRateLimitArgs = {
   dryRun?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
-/** The query root of GitHub's GraphQL interface. */
+/** Lookup a given repository by the owner and repository name. */
 export type QueryRepositoryArgs = {
   followRenames?: InputMaybe<Scalars['Boolean']['input']>;
   name: Scalars['String']['input'];
@@ -19735,19 +19807,19 @@ export type QueryRepositoryArgs = {
 };
 
 
-/** The query root of GitHub's GraphQL interface. */
+/** Lookup a repository owner (ie. either a User or an Organization) by login. */
 export type QueryRepositoryOwnerArgs = {
   login: Scalars['String']['input'];
 };
 
 
-/** The query root of GitHub's GraphQL interface. */
+/** Lookup resource by a URL. */
 export type QueryResourceArgs = {
   url: Scalars['URI']['input'];
 };
 
 
-/** The query root of GitHub's GraphQL interface. */
+/** Perform a search across resources, returning a maximum of 1,000 results. */
 export type QuerySearchArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -19758,7 +19830,7 @@ export type QuerySearchArgs = {
 };
 
 
-/** The query root of GitHub's GraphQL interface. */
+/** GitHub Security Advisories */
 export type QuerySecurityAdvisoriesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -19772,13 +19844,13 @@ export type QuerySecurityAdvisoriesArgs = {
 };
 
 
-/** The query root of GitHub's GraphQL interface. */
+/** Fetch a Security Advisory by its GHSA ID */
 export type QuerySecurityAdvisoryArgs = {
   ghsaId: Scalars['String']['input'];
 };
 
 
-/** The query root of GitHub's GraphQL interface. */
+/** Software Vulnerabilities documented by GitHub Security Advisories */
 export type QuerySecurityVulnerabilitiesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -19792,7 +19864,7 @@ export type QuerySecurityVulnerabilitiesArgs = {
 };
 
 
-/** The query root of GitHub's GraphQL interface. */
+/** Users and organizations who can be sponsored via GitHub Sponsors. */
 export type QuerySponsorablesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -19806,13 +19878,13 @@ export type QuerySponsorablesArgs = {
 };
 
 
-/** The query root of GitHub's GraphQL interface. */
+/** Look up a topic by name. */
 export type QueryTopicArgs = {
   name: Scalars['String']['input'];
 };
 
 
-/** The query root of GitHub's GraphQL interface. */
+/** Lookup a user by login. */
 export type QueryUserArgs = {
   login: Scalars['String']['input'];
 };
@@ -19849,7 +19921,7 @@ export type Reactable = {
 };
 
 
-/** Represents a subject that can be reacted on. */
+/** A list of Reactions left on the Issue. */
 export type ReactableReactionsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -19964,7 +20036,7 @@ export type ReactionGroup = {
 };
 
 
-/** A group of emoji reactions to a particular piece of content. */
+/** Reactors to the reaction subject with the emotion represented by this reaction group. */
 export type ReactionGroupReactorsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -19973,7 +20045,7 @@ export type ReactionGroupReactorsArgs = {
 };
 
 
-/** A group of emoji reactions to a particular piece of content. */
+/** Users who have reacted to the reaction subject with the emotion represented by this reaction group */
 export type ReactionGroupUsersArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -20065,7 +20137,7 @@ export type Ref = Node & {
 };
 
 
-/** Represents a Git reference. */
+/** A list of pull requests with this ref as the head ref. */
 export type RefAssociatedPullRequestsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   baseRefName?: InputMaybe<Scalars['String']['input']>;
@@ -20079,13 +20151,13 @@ export type RefAssociatedPullRequestsArgs = {
 };
 
 
-/** Represents a Git reference. */
+/** Compares the current ref as a base ref to another head ref, if the comparison can be made. */
 export type RefCompareArgs = {
   headRef: Scalars['String']['input'];
 };
 
 
-/** Represents a Git reference. */
+/** A list of rules from active Repository and Organization rulesets that apply to this ref. */
 export type RefRulesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -20323,7 +20395,7 @@ export type Release = Node & Reactable & UniformResourceLocatable & {
 };
 
 
-/** A release contains the content for a release. */
+/** A list of users mentioned in the release description */
 export type ReleaseMentionsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -20332,7 +20404,7 @@ export type ReleaseMentionsArgs = {
 };
 
 
-/** A release contains the content for a release. */
+/** A list of Reactions left on the Issue. */
 export type ReleaseReactionsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -20343,7 +20415,7 @@ export type ReleaseReactionsArgs = {
 };
 
 
-/** A release contains the content for a release. */
+/** List of releases assets which are dependent on this release. */
 export type ReleaseReleaseAssetsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -20353,7 +20425,7 @@ export type ReleaseReleaseAssetsArgs = {
 };
 
 
-/** A release contains the content for a release. */
+/** A description of the release, rendered to HTML without any links in it. */
 export type ReleaseShortDescriptionHtmlArgs = {
   limit?: InputMaybe<Scalars['Int']['input']>;
 };
@@ -22130,7 +22202,7 @@ export type Repository = Node & PackageOwner & ProjectOwner & ProjectV2Recent & 
 };
 
 
-/** A repository contains the content for a project. */
+/** A list of users that can be assigned to issues in this repository. */
 export type RepositoryAssignableUsersArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -22140,7 +22212,7 @@ export type RepositoryAssignableUsersArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** A list of branch protection rules for this repository. */
 export type RepositoryBranchProtectionRulesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -22149,13 +22221,13 @@ export type RepositoryBranchProtectionRulesArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** Information extracted from the repository's `CODEOWNERS` file. */
 export type RepositoryCodeownersArgs = {
   refName?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-/** A repository contains the content for a project. */
+/** A list of collaborators associated with the repository. */
 export type RepositoryCollaboratorsArgs = {
   affiliation?: InputMaybe<CollaboratorAffiliation>;
   after?: InputMaybe<Scalars['String']['input']>;
@@ -22167,7 +22239,7 @@ export type RepositoryCollaboratorsArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** A list of commit comments associated with the repository. */
 export type RepositoryCommitCommentsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -22176,7 +22248,7 @@ export type RepositoryCommitCommentsArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** A list of dependency manifests contained in the repository */
 export type RepositoryDependencyGraphManifestsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -22188,7 +22260,7 @@ export type RepositoryDependencyGraphManifestsArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** A list of deploy keys that are on this repository. */
 export type RepositoryDeployKeysArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -22197,7 +22269,7 @@ export type RepositoryDeployKeysArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** Deployments associated with the repository */
 export type RepositoryDeploymentsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -22208,13 +22280,13 @@ export type RepositoryDeploymentsArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** Returns a single discussion from the current repository by number. */
 export type RepositoryDiscussionArgs = {
   number: Scalars['Int']['input'];
 };
 
 
-/** A repository contains the content for a project. */
+/** A list of discussion categories that are available in the repository. */
 export type RepositoryDiscussionCategoriesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -22224,13 +22296,13 @@ export type RepositoryDiscussionCategoriesArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** A discussion category by slug. */
 export type RepositoryDiscussionCategoryArgs = {
   slug: Scalars['String']['input'];
 };
 
 
-/** A repository contains the content for a project. */
+/** A list of discussions that have been opened in the repository. */
 export type RepositoryDiscussionsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   answered?: InputMaybe<Scalars['Boolean']['input']>;
@@ -22243,13 +22315,13 @@ export type RepositoryDiscussionsArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** Returns a single active environment from the current repository by name. */
 export type RepositoryEnvironmentArgs = {
   name: Scalars['String']['input'];
 };
 
 
-/** A repository contains the content for a project. */
+/** A list of environments that are in this repository. */
 export type RepositoryEnvironmentsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -22261,7 +22333,7 @@ export type RepositoryEnvironmentsArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** A list of direct forked repositories. */
 export type RepositoryForksArgs = {
   affiliations?: InputMaybe<Array<InputMaybe<RepositoryAffiliation>>>;
   after?: InputMaybe<Scalars['String']['input']>;
@@ -22277,19 +22349,19 @@ export type RepositoryForksArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** Returns a single issue from the current repository by number. */
 export type RepositoryIssueArgs = {
   number: Scalars['Int']['input'];
 };
 
 
-/** A repository contains the content for a project. */
+/** Returns a single issue-like object from the current repository by number. */
 export type RepositoryIssueOrPullRequestArgs = {
   number: Scalars['Int']['input'];
 };
 
 
-/** A repository contains the content for a project. */
+/** A list of issues that have been opened in the repository. */
 export type RepositoryIssuesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -22302,13 +22374,13 @@ export type RepositoryIssuesArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** Returns a single label by name */
 export type RepositoryLabelArgs = {
   name: Scalars['String']['input'];
 };
 
 
-/** A repository contains the content for a project. */
+/** A list of labels associated with the repository. */
 export type RepositoryLabelsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -22319,7 +22391,7 @@ export type RepositoryLabelsArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** A list containing a breakdown of the language composition of the repository. */
 export type RepositoryLanguagesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -22329,7 +22401,7 @@ export type RepositoryLanguagesArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** A list of Users that can be mentioned in the context of the repository. */
 export type RepositoryMentionableUsersArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -22339,19 +22411,19 @@ export type RepositoryMentionableUsersArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** The merge queue for a specified branch, otherwise the default branch if not provided. */
 export type RepositoryMergeQueueArgs = {
   branch?: InputMaybe<Scalars['String']['input']>;
 };
 
 
-/** A repository contains the content for a project. */
+/** Returns a single milestone from the current repository by number. */
 export type RepositoryMilestoneArgs = {
   number: Scalars['Int']['input'];
 };
 
 
-/** A repository contains the content for a project. */
+/** A list of milestones associated with the repository. */
 export type RepositoryMilestonesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -22363,14 +22435,14 @@ export type RepositoryMilestonesArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** A Git object in the repository */
 export type RepositoryObjectArgs = {
   expression?: InputMaybe<Scalars['String']['input']>;
   oid?: InputMaybe<Scalars['GitObjectID']['input']>;
 };
 
 
-/** A repository contains the content for a project. */
+/** A list of packages under the owner. */
 export type RepositoryPackagesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -22383,7 +22455,7 @@ export type RepositoryPackagesArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** A list of discussions that have been pinned in this repository. */
 export type RepositoryPinnedDiscussionsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -22392,7 +22464,7 @@ export type RepositoryPinnedDiscussionsArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** A list of pinned environments for this repository. */
 export type RepositoryPinnedEnvironmentsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -22402,7 +22474,7 @@ export type RepositoryPinnedEnvironmentsArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** A list of pinned issues for this repository. */
 export type RepositoryPinnedIssuesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -22411,19 +22483,19 @@ export type RepositoryPinnedIssuesArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** Find project by number. */
 export type RepositoryProjectArgs = {
   number: Scalars['Int']['input'];
 };
 
 
-/** A repository contains the content for a project. */
+/** Finds and returns the Project according to the provided Project number. */
 export type RepositoryProjectV2Args = {
   number: Scalars['Int']['input'];
 };
 
 
-/** A repository contains the content for a project. */
+/** A list of projects under the owner. */
 export type RepositoryProjectsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -22435,7 +22507,7 @@ export type RepositoryProjectsArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** List of projects linked to this repository. */
 export type RepositoryProjectsV2Args = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -22447,13 +22519,13 @@ export type RepositoryProjectsV2Args = {
 };
 
 
-/** A repository contains the content for a project. */
+/** Returns a single pull request from the current repository by number. */
 export type RepositoryPullRequestArgs = {
   number: Scalars['Int']['input'];
 };
 
 
-/** A repository contains the content for a project. */
+/** A list of pull requests that have been opened in the repository. */
 export type RepositoryPullRequestsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   baseRefName?: InputMaybe<Scalars['String']['input']>;
@@ -22467,7 +22539,7 @@ export type RepositoryPullRequestsArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** Recent projects that this user has modified in the context of the owner. */
 export type RepositoryRecentProjectsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -22476,13 +22548,13 @@ export type RepositoryRecentProjectsArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** Fetch a given ref from the repository */
 export type RepositoryRefArgs = {
   qualifiedName: Scalars['String']['input'];
 };
 
 
-/** A repository contains the content for a project. */
+/** Fetch a list of refs from the repository */
 export type RepositoryRefsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -22495,13 +22567,13 @@ export type RepositoryRefsArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** Lookup a single release given various criteria. */
 export type RepositoryReleaseArgs = {
   tagName: Scalars['String']['input'];
 };
 
 
-/** A repository contains the content for a project. */
+/** List of releases which are dependent on this repository. */
 export type RepositoryReleasesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -22511,7 +22583,7 @@ export type RepositoryReleasesArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** A list of applied repository-topic associations for this repository. */
 export type RepositoryRepositoryTopicsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -22520,14 +22592,14 @@ export type RepositoryRepositoryTopicsArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** Returns a single ruleset from the current repository by ID. */
 export type RepositoryRulesetArgs = {
   databaseId: Scalars['Int']['input'];
   includeParents?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
-/** A repository contains the content for a project. */
+/** A list of rulesets for this repository. */
 export type RepositoryRulesetsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -22537,13 +22609,13 @@ export type RepositoryRulesetsArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** A description of the repository, rendered to HTML without any links in it. */
 export type RepositoryShortDescriptionHtmlArgs = {
   limit?: InputMaybe<Scalars['Int']['input']>;
 };
 
 
-/** A repository contains the content for a project. */
+/** A list of users who have starred this starrable. */
 export type RepositoryStargazersArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -22553,7 +22625,7 @@ export type RepositoryStargazersArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** Returns a list of all submodules in this repository parsed from the .gitmodules file as of the default branch's HEAD commit. */
 export type RepositorySubmodulesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -22562,13 +22634,13 @@ export type RepositorySubmodulesArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** Returns a single vulnerability alert from the current repository by number. */
 export type RepositoryVulnerabilityAlertArgs = {
   number: Scalars['Int']['input'];
 };
 
 
-/** A repository contains the content for a project. */
+/** A list of vulnerability alerts that are on this repository. */
 export type RepositoryVulnerabilityAlertsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -22579,7 +22651,7 @@ export type RepositoryVulnerabilityAlertsArgs = {
 };
 
 
-/** A repository contains the content for a project. */
+/** A list of users watching the repository. */
 export type RepositoryWatchersArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -22707,7 +22779,7 @@ export type RepositoryDiscussionAuthor = {
 };
 
 
-/** Represents an author of discussions in repositories. */
+/** Discussions this user has started. */
 export type RepositoryDiscussionAuthorRepositoryDiscussionsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   answered?: InputMaybe<Scalars['Boolean']['input']>;
@@ -22726,7 +22798,7 @@ export type RepositoryDiscussionCommentAuthor = {
 };
 
 
-/** Represents an author of discussion comments in repositories. */
+/** Discussion comments this user has authored. */
 export type RepositoryDiscussionCommentAuthorRepositoryDiscussionCommentsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -22827,7 +22899,7 @@ export type RepositoryInfo = {
 };
 
 
-/** A subset of repository info. */
+/** A description of the repository, rendered to HTML without any links in it. */
 export type RepositoryInfoShortDescriptionHtmlArgs = {
   limit?: InputMaybe<Scalars['Int']['input']>;
 };
@@ -23089,13 +23161,13 @@ export type RepositoryOwner = {
 };
 
 
-/** Represents an owner of a Repository. */
+/** A URL pointing to the owner's public avatar. */
 export type RepositoryOwnerAvatarUrlArgs = {
   size?: InputMaybe<Scalars['Int']['input']>;
 };
 
 
-/** Represents an owner of a Repository. */
+/** A list of repositories that the user owns. */
 export type RepositoryOwnerRepositoriesArgs = {
   affiliations?: InputMaybe<Array<InputMaybe<RepositoryAffiliation>>>;
   after?: InputMaybe<Scalars['String']['input']>;
@@ -23113,7 +23185,7 @@ export type RepositoryOwnerRepositoriesArgs = {
 };
 
 
-/** Represents an owner of a Repository. */
+/** Find Repository. */
 export type RepositoryOwnerRepositoryArgs = {
   followRenames?: InputMaybe<Scalars['Boolean']['input']>;
   name: Scalars['String']['input'];
@@ -23353,7 +23425,7 @@ export type RepositoryRuleset = Node & {
 };
 
 
-/** A repository ruleset. */
+/** The actors that can bypass this ruleset */
 export type RepositoryRulesetBypassActorsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -23362,7 +23434,7 @@ export type RepositoryRulesetBypassActorsArgs = {
 };
 
 
-/** A repository ruleset. */
+/** List of rules. */
 export type RepositoryRulesetRulesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -23763,7 +23835,7 @@ export type RequirableByPullRequest = {
 };
 
 
-/** Represents a type that can be required by a pull request for merging. */
+/** Whether this is required to pass before merging for a specific pull request. */
 export type RequirableByPullRequestIsRequiredArgs = {
   pullRequestId?: InputMaybe<Scalars['ID']['input']>;
   pullRequestNumber?: InputMaybe<Scalars['Int']['input']>;
@@ -24084,7 +24156,7 @@ export type RevokeEnterpriseOrganizationsMigratorRolePayload = {
 };
 
 
-/** Autogenerated return type of RevokeEnterpriseOrganizationsMigratorRole. */
+/** The organizations that had the migrator role revoked for the given user. */
 export type RevokeEnterpriseOrganizationsMigratorRolePayloadOrganizationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -24341,7 +24413,7 @@ export type SecurityAdvisory = Node & {
 };
 
 
-/** A GitHub Security Advisory */
+/** CWEs associated with this Advisory */
 export type SecurityAdvisoryCwesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -24350,7 +24422,7 @@ export type SecurityAdvisoryCwesArgs = {
 };
 
 
-/** A GitHub Security Advisory */
+/** Vulnerabilities associated with this Advisory */
 export type SecurityAdvisoryVulnerabilitiesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -24862,13 +24934,13 @@ export type Sponsorable = {
 };
 
 
-/** Entities that can sponsor or be sponsored through GitHub Sponsors. */
+/** Whether the given account is sponsoring this user/organization. */
 export type SponsorableIsSponsoredByArgs = {
   accountLogin: Scalars['String']['input'];
 };
 
 
-/** Entities that can sponsor or be sponsored through GitHub Sponsors. */
+/** Calculate how much each sponsor has ever paid total to this maintainer via GitHub Sponsors. Does not include sponsorships paid via Patreon. */
 export type SponsorableLifetimeReceivedSponsorshipValuesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -24878,7 +24950,7 @@ export type SponsorableLifetimeReceivedSponsorshipValuesArgs = {
 };
 
 
-/** Entities that can sponsor or be sponsored through GitHub Sponsors. */
+/** List of users and organizations this entity is sponsoring. */
 export type SponsorableSponsoringArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -24888,7 +24960,7 @@ export type SponsorableSponsoringArgs = {
 };
 
 
-/** Entities that can sponsor or be sponsored through GitHub Sponsors. */
+/** List of sponsors for this user or organization. */
 export type SponsorableSponsorsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -24899,7 +24971,7 @@ export type SponsorableSponsorsArgs = {
 };
 
 
-/** Entities that can sponsor or be sponsored through GitHub Sponsors. */
+/** Events involving this sponsorable, such as new sponsorships. */
 export type SponsorableSponsorsActivitiesArgs = {
   actions?: InputMaybe<Array<SponsorsActivityAction>>;
   after?: InputMaybe<Scalars['String']['input']>;
@@ -24915,19 +24987,19 @@ export type SponsorableSponsorsActivitiesArgs = {
 };
 
 
-/** Entities that can sponsor or be sponsored through GitHub Sponsors. */
+/** The sponsorship from the viewer to this user/organization; that is, the sponsorship where you're the sponsor. */
 export type SponsorableSponsorshipForViewerAsSponsorArgs = {
   activeOnly?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
-/** Entities that can sponsor or be sponsored through GitHub Sponsors. */
+/** The sponsorship from this user/organization to the viewer; that is, the sponsorship you're receiving. */
 export type SponsorableSponsorshipForViewerAsSponsorableArgs = {
   activeOnly?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
-/** Entities that can sponsor or be sponsored through GitHub Sponsors. */
+/** List of sponsorship updates sent from this sponsorable to sponsors. */
 export type SponsorableSponsorshipNewslettersArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -24937,7 +25009,7 @@ export type SponsorableSponsorshipNewslettersArgs = {
 };
 
 
-/** Entities that can sponsor or be sponsored through GitHub Sponsors. */
+/** The sponsorships where this user or organization is the maintainer receiving the funds. */
 export type SponsorableSponsorshipsAsMaintainerArgs = {
   activeOnly?: InputMaybe<Scalars['Boolean']['input']>;
   after?: InputMaybe<Scalars['String']['input']>;
@@ -24949,7 +25021,7 @@ export type SponsorableSponsorshipsAsMaintainerArgs = {
 };
 
 
-/** Entities that can sponsor or be sponsored through GitHub Sponsors. */
+/** The sponsorships where this user or organization is the funder. */
 export type SponsorableSponsorshipsAsSponsorArgs = {
   activeOnly?: InputMaybe<Scalars['Boolean']['input']>;
   after?: InputMaybe<Scalars['String']['input']>;
@@ -24961,7 +25033,7 @@ export type SponsorableSponsorshipsAsSponsorArgs = {
 };
 
 
-/** Entities that can sponsor or be sponsored through GitHub Sponsors. */
+/** The amount in United States cents (e.g., 500 = $5.00 USD) that this entity has spent on GitHub to fund sponsorships. Only returns a value when viewed by the user themselves or by a user who can manage sponsorships for the requested organization. */
 export type SponsorableTotalSponsorshipAmountAsSponsorInCentsArgs = {
   since?: InputMaybe<Scalars['DateTime']['input']>;
   sponsorableLogins?: InputMaybe<Array<Scalars['String']['input']>>;
@@ -25665,13 +25737,13 @@ export type SponsorsListing = Node & {
 };
 
 
-/** A GitHub Sponsors listing. */
+/** The records featured on the GitHub Sponsors profile. */
 export type SponsorsListingFeaturedItemsArgs = {
   featureableTypes?: InputMaybe<Array<SponsorsListingFeaturedItemFeatureableType>>;
 };
 
 
-/** A GitHub Sponsors listing. */
+/** The tiers for this GitHub Sponsors profile. */
 export type SponsorsListingTiersArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -25756,7 +25828,7 @@ export type SponsorsTierAdminInfo = {
 };
 
 
-/** SponsorsTier information only visible to users that can administer the associated Sponsors listing. */
+/** The sponsorships using this tier. */
 export type SponsorsTierAdminInfoSponsorshipsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -26046,7 +26118,7 @@ export type Starrable = {
 };
 
 
-/** Things that can be starred. */
+/** A list of users who have starred this starrable. */
 export type StarrableStargazersArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -26160,7 +26232,7 @@ export type Status = Node & {
 };
 
 
-/** Represents a commit status. */
+/** A list of status contexts and check runs for this commit. */
 export type StatusCombinedContextsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -26169,7 +26241,7 @@ export type StatusCombinedContextsArgs = {
 };
 
 
-/** Represents a commit status. */
+/** Looks up an individual status context by context name. */
 export type StatusContextArgs = {
   name: Scalars['String']['input'];
 };
@@ -26205,7 +26277,7 @@ export type StatusCheckRollup = Node & {
 };
 
 
-/** Represents the rollup for both the check runs and status for a commit. */
+/** A list of status contexts and check runs for this commit. */
 export type StatusCheckRollupContextsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -26272,13 +26344,13 @@ export type StatusContext = Node & RequirableByPullRequest & {
 };
 
 
-/** Represents an individual commit status context */
+/** The avatar of the OAuth application or the user that created the status */
 export type StatusContextAvatarUrlArgs = {
   size?: InputMaybe<Scalars['Int']['input']>;
 };
 
 
-/** Represents an individual commit status context */
+/** Whether this is required to pass before merging for a specific pull request. */
 export type StatusContextIsRequiredArgs = {
   pullRequestId?: InputMaybe<Scalars['ID']['input']>;
   pullRequestNumber?: InputMaybe<Scalars['Int']['input']>;
@@ -26586,7 +26658,7 @@ export type Team = MemberStatusable & Node & Subscribable & {
 };
 
 
-/** A team of users in an organization. */
+/** A list of teams that are ancestors of this team. */
 export type TeamAncestorsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -26595,13 +26667,13 @@ export type TeamAncestorsArgs = {
 };
 
 
-/** A team of users in an organization. */
+/** A URL pointing to the team's avatar. */
 export type TeamAvatarUrlArgs = {
   size?: InputMaybe<Scalars['Int']['input']>;
 };
 
 
-/** A team of users in an organization. */
+/** List of child teams belonging to this team */
 export type TeamChildTeamsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -26613,13 +26685,13 @@ export type TeamChildTeamsArgs = {
 };
 
 
-/** A team of users in an organization. */
+/** Find a team discussion by its number. */
 export type TeamDiscussionArgs = {
   number: Scalars['Int']['input'];
 };
 
 
-/** A team of users in an organization. */
+/** A list of team discussions. */
 export type TeamDiscussionsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -26630,7 +26702,7 @@ export type TeamDiscussionsArgs = {
 };
 
 
-/** A team of users in an organization. */
+/** A list of pending invitations for users to this team */
 export type TeamInvitationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -26639,7 +26711,7 @@ export type TeamInvitationsArgs = {
 };
 
 
-/** A team of users in an organization. */
+/** Get the status messages members of this entity have set that are either public or visible only to the organization. */
 export type TeamMemberStatusesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -26649,7 +26721,7 @@ export type TeamMemberStatusesArgs = {
 };
 
 
-/** A team of users in an organization. */
+/** A list of users who are members of this team. */
 export type TeamMembersArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -26662,13 +26734,13 @@ export type TeamMembersArgs = {
 };
 
 
-/** A team of users in an organization. */
+/** Finds and returns the project according to the provided project number. */
 export type TeamProjectV2Args = {
   number: Scalars['Int']['input'];
 };
 
 
-/** A team of users in an organization. */
+/** List of projects this team has collaborator access to. */
 export type TeamProjectsV2Args = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -26681,7 +26753,7 @@ export type TeamProjectsV2Args = {
 };
 
 
-/** A team of users in an organization. */
+/** A list of repositories this team has access to. */
 export type TeamRepositoriesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -27010,7 +27082,7 @@ export type TeamDiscussion = Comment & Deletable & Node & Reactable & Subscribab
 };
 
 
-/** A team discussion. */
+/** A list of comments on this discussion. */
 export type TeamDiscussionCommentsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -27021,7 +27093,7 @@ export type TeamDiscussionCommentsArgs = {
 };
 
 
-/** A team discussion. */
+/** A list of Reactions left on the Issue. */
 export type TeamDiscussionReactionsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -27032,7 +27104,7 @@ export type TeamDiscussionReactionsArgs = {
 };
 
 
-/** A team discussion. */
+/** A list of edits to this content. */
 export type TeamDiscussionUserContentEditsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -27118,7 +27190,7 @@ export type TeamDiscussionComment = Comment & Deletable & Node & Reactable & Uni
 };
 
 
-/** A comment on a team discussion. */
+/** A list of Reactions left on the Issue. */
 export type TeamDiscussionCommentReactionsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -27129,7 +27201,7 @@ export type TeamDiscussionCommentReactionsArgs = {
 };
 
 
-/** A comment on a team discussion. */
+/** A list of edits to this content. */
 export type TeamDiscussionCommentUserContentEditsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -27563,13 +27635,17 @@ export type Topic = Node & Starrable & {
 };
 
 
-/** A topic aggregates entities that are related to a subject. */
+/**
+ * A list of related topics, including aliases of this topic, sorted with the most relevant
+ * first. Returns up to 10 Topics.
+ *
+ */
 export type TopicRelatedTopicsArgs = {
   first?: InputMaybe<Scalars['Int']['input']>;
 };
 
 
-/** A topic aggregates entities that are related to a subject. */
+/** A list of repositories. */
 export type TopicRepositoriesArgs = {
   affiliations?: InputMaybe<Array<InputMaybe<RepositoryAffiliation>>>;
   after?: InputMaybe<Scalars['String']['input']>;
@@ -27586,7 +27662,7 @@ export type TopicRepositoriesArgs = {
 };
 
 
-/** A topic aggregates entities that are related to a subject. */
+/** A list of users who have starred this starrable. */
 export type TopicStargazersArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -29041,7 +29117,7 @@ export type UpdateProjectV2CollaboratorsPayload = {
 };
 
 
-/** Autogenerated return type of UpdateProjectV2Collaborators. */
+/** The collaborators granted a role */
 export type UpdateProjectV2CollaboratorsPayloadCollaboratorsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -29135,7 +29211,7 @@ export type UpdateProjectV2ItemPositionPayload = {
 };
 
 
-/** Autogenerated return type of UpdateProjectV2ItemPosition. */
+/** The items in the new order */
 export type UpdateProjectV2ItemPositionPayloadItemsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -29814,25 +29890,25 @@ export type User = Actor & Node & PackageOwner & ProfileOwner & ProjectOwner & P
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** Determine if this repository owner has any items that can be pinned to their profile. */
 export type UserAnyPinnableItemsArgs = {
   type?: InputMaybe<PinnableItemType>;
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** A URL pointing to the user's public avatar. */
 export type UserAvatarUrlArgs = {
   size?: InputMaybe<Scalars['Int']['input']>;
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** Could this user receive email notifications, if the organization had notification restrictions enabled? */
 export type UserCanReceiveOrganizationEmailsWhenNotificationsRestrictedArgs = {
   login: Scalars['String']['input'];
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** A list of commit comments made by this user. */
 export type UserCommitCommentsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -29841,7 +29917,7 @@ export type UserCommitCommentsArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** The collection of contributions this user has made to different repositories. */
 export type UserContributionsCollectionArgs = {
   from?: InputMaybe<Scalars['DateTime']['input']>;
   organizationID?: InputMaybe<Scalars['ID']['input']>;
@@ -29849,7 +29925,7 @@ export type UserContributionsCollectionArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** A list of enterprises that the user belongs to. */
 export type UserEnterprisesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -29860,7 +29936,7 @@ export type UserEnterprisesArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** A list of users the given user is followed by. */
 export type UserFollowersArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -29869,7 +29945,7 @@ export type UserFollowersArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** A list of users the given user is following. */
 export type UserFollowingArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -29878,13 +29954,13 @@ export type UserFollowingArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** Find gist by repo name. */
 export type UserGistArgs = {
   name: Scalars['String']['input'];
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** A list of gist comments made by this user. */
 export type UserGistCommentsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -29893,7 +29969,7 @@ export type UserGistCommentsArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** A list of the Gists the user has created. */
 export type UserGistsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -29904,19 +29980,19 @@ export type UserGistsArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** The hovercard information for this user in a given context */
 export type UserHovercardArgs = {
   primarySubjectId?: InputMaybe<Scalars['ID']['input']>;
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** Whether the given account is sponsoring this user/organization. */
 export type UserIsSponsoredByArgs = {
   accountLogin: Scalars['String']['input'];
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** A list of issue comments made by this user. */
 export type UserIssueCommentsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -29926,7 +30002,7 @@ export type UserIssueCommentsArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** A list of issues associated with this user. */
 export type UserIssuesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -29939,7 +30015,7 @@ export type UserIssuesArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** Calculate how much each sponsor has ever paid total to this maintainer via GitHub Sponsors. Does not include sponsorships paid via Patreon. */
 export type UserLifetimeReceivedSponsorshipValuesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -29949,7 +30025,7 @@ export type UserLifetimeReceivedSponsorshipValuesArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** A user-curated list of repositories */
 export type UserListsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -29958,19 +30034,19 @@ export type UserListsArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** Find an organization by its login that the user belongs to. */
 export type UserOrganizationArgs = {
   login: Scalars['String']['input'];
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** Verified email addresses that match verified domains for a specified organization the user is a member of. */
 export type UserOrganizationVerifiedDomainEmailsArgs = {
   login: Scalars['String']['input'];
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** A list of organizations the user belongs to. */
 export type UserOrganizationsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -29980,7 +30056,7 @@ export type UserOrganizationsArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** A list of packages under the owner. */
 export type UserPackagesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -29993,7 +30069,7 @@ export type UserPackagesArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** A list of repositories and gists this profile owner can pin to their profile. */
 export type UserPinnableItemsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -30003,7 +30079,7 @@ export type UserPinnableItemsArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** A list of repositories and gists this profile owner has pinned to their profile */
 export type UserPinnedItemsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -30013,19 +30089,19 @@ export type UserPinnedItemsArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** Find project by number. */
 export type UserProjectArgs = {
   number: Scalars['Int']['input'];
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** Find a project by number. */
 export type UserProjectV2Args = {
   number: Scalars['Int']['input'];
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** A list of projects under the owner. */
 export type UserProjectsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -30037,7 +30113,7 @@ export type UserProjectsArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** A list of projects under the owner. */
 export type UserProjectsV2Args = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -30049,7 +30125,7 @@ export type UserProjectsV2Args = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** A list of public keys associated with this user. */
 export type UserPublicKeysArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -30058,7 +30134,7 @@ export type UserPublicKeysArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** A list of pull requests associated with this user. */
 export type UserPullRequestsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   baseRefName?: InputMaybe<Scalars['String']['input']>;
@@ -30072,7 +30148,7 @@ export type UserPullRequestsArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** Recent projects that this user has modified in the context of the owner. */
 export type UserRecentProjectsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -30081,7 +30157,7 @@ export type UserRecentProjectsArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** A list of repositories that the user owns. */
 export type UserRepositoriesArgs = {
   affiliations?: InputMaybe<Array<InputMaybe<RepositoryAffiliation>>>;
   after?: InputMaybe<Scalars['String']['input']>;
@@ -30099,7 +30175,7 @@ export type UserRepositoriesArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** A list of repositories that the user recently contributed to. */
 export type UserRepositoriesContributedToArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -30114,14 +30190,14 @@ export type UserRepositoriesContributedToArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** Find Repository. */
 export type UserRepositoryArgs = {
   followRenames?: InputMaybe<Scalars['Boolean']['input']>;
   name: Scalars['String']['input'];
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** Discussion comments this user has authored. */
 export type UserRepositoryDiscussionCommentsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -30132,7 +30208,7 @@ export type UserRepositoryDiscussionCommentsArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** Discussions this user has started. */
 export type UserRepositoryDiscussionsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   answered?: InputMaybe<Scalars['Boolean']['input']>;
@@ -30145,7 +30221,7 @@ export type UserRepositoryDiscussionsArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** Replies this user has saved */
 export type UserSavedRepliesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -30155,7 +30231,7 @@ export type UserSavedRepliesArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** The user's social media accounts, ordered as they appear on the user's profile. */
 export type UserSocialAccountsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -30164,7 +30240,7 @@ export type UserSocialAccountsArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** List of users and organizations this entity is sponsoring. */
 export type UserSponsoringArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -30174,7 +30250,7 @@ export type UserSponsoringArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** List of sponsors for this user or organization. */
 export type UserSponsorsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -30185,7 +30261,7 @@ export type UserSponsorsArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** Events involving this sponsorable, such as new sponsorships. */
 export type UserSponsorsActivitiesArgs = {
   actions?: InputMaybe<Array<SponsorsActivityAction>>;
   after?: InputMaybe<Scalars['String']['input']>;
@@ -30201,19 +30277,19 @@ export type UserSponsorsActivitiesArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** The sponsorship from the viewer to this user/organization; that is, the sponsorship where you're the sponsor. */
 export type UserSponsorshipForViewerAsSponsorArgs = {
   activeOnly?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** The sponsorship from this user/organization to the viewer; that is, the sponsorship you're receiving. */
 export type UserSponsorshipForViewerAsSponsorableArgs = {
   activeOnly?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** List of sponsorship updates sent from this sponsorable to sponsors. */
 export type UserSponsorshipNewslettersArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -30223,7 +30299,7 @@ export type UserSponsorshipNewslettersArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** The sponsorships where this user or organization is the maintainer receiving the funds. */
 export type UserSponsorshipsAsMaintainerArgs = {
   activeOnly?: InputMaybe<Scalars['Boolean']['input']>;
   after?: InputMaybe<Scalars['String']['input']>;
@@ -30235,7 +30311,7 @@ export type UserSponsorshipsAsMaintainerArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** The sponsorships where this user or organization is the funder. */
 export type UserSponsorshipsAsSponsorArgs = {
   activeOnly?: InputMaybe<Scalars['Boolean']['input']>;
   after?: InputMaybe<Scalars['String']['input']>;
@@ -30247,7 +30323,7 @@ export type UserSponsorshipsAsSponsorArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** Repositories the user has starred. */
 export type UserStarredRepositoriesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -30258,7 +30334,10 @@ export type UserStarredRepositoriesArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/**
+ * Repositories the user has contributed to, ordered by contribution rank, plus repositories the user has created
+ *
+ */
 export type UserTopRepositoriesArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -30269,7 +30348,7 @@ export type UserTopRepositoriesArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** The amount in United States cents (e.g., 500 = $5.00 USD) that this entity has spent on GitHub to fund sponsorships. Only returns a value when viewed by the user themselves or by a user who can manage sponsorships for the requested organization. */
 export type UserTotalSponsorshipAmountAsSponsorInCentsArgs = {
   since?: InputMaybe<Scalars['DateTime']['input']>;
   sponsorableLogins?: InputMaybe<Array<Scalars['String']['input']>>;
@@ -30277,7 +30356,7 @@ export type UserTotalSponsorshipAmountAsSponsorInCentsArgs = {
 };
 
 
-/** A user is an individual's account on GitHub that owns repositories and can make new content. */
+/** A list of repositories the given user is watching. */
 export type UserWatchingArgs = {
   affiliations?: InputMaybe<Array<InputMaybe<RepositoryAffiliation>>>;
   after?: InputMaybe<Scalars['String']['input']>;
@@ -30423,7 +30502,7 @@ export type UserList = Node & {
 };
 
 
-/** A user-curated list of repositories */
+/** The items associated with this list */
 export type UserListItemsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -30686,7 +30765,7 @@ export type Workflow = Node & UniformResourceLocatable & {
 };
 
 
-/** A workflow contains meta information about an Actions workflow file. */
+/** The runs of the workflow. */
 export type WorkflowRunsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -30752,7 +30831,7 @@ export type WorkflowRun = Node & UniformResourceLocatable & {
 };
 
 
-/** A workflow run. */
+/** The log of deployment reviews */
 export type WorkflowRunDeploymentReviewsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
@@ -30761,7 +30840,7 @@ export type WorkflowRunDeploymentReviewsArgs = {
 };
 
 
-/** A workflow run. */
+/** The pending deployment requests of all check runs in this workflow run */
 export type WorkflowRunPendingDeploymentRequestsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
